@@ -37,7 +37,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-python -c "import uvicorn, fastapi" >nul 2>&1
+python -c "import uvicorn, fastapi, multipart" >nul 2>&1
 if errorlevel 1 (
     echo [Forensis] Installing libraries from requirements.txt...
     python -m pip install --upgrade pip
