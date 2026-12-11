@@ -116,6 +116,19 @@ class BotTimingAgent(BaseAgent):
                     grp.assign(_ts=grp["_ts"].dt.strftime("%Y-%m-%dT%H:%M:%SZ"))),
                 methodology=("KS de intervalos vs. exponencial (proceso de Poisson) + detección de "
                              "ráfagas en ventanas de 5 y 60 min vs. tasa mediana del dataset."),
+                translations={
+                    "en": {
+                        "title": "Bot-like activity: bursts and abnormally regular intervals",
+                        "description": (
+                            f"User '{user}' posted {n} comments with a temporal pattern "
+                            f"incompatible with spontaneous human behavior (p = {p_min:.3g})."
+                        ),
+                        "methodology": (
+                            "KS test on inter-arrival intervals vs. exponential (Poisson process) + "
+                            "burst detection in 5- and 60-minute windows vs. dataset median rate."
+                        ),
+                    }
+                },
             ))
         return findings
 

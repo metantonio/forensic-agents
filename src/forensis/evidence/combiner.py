@@ -46,4 +46,9 @@ def combine(case: CaseFile) -> dict:
             "correlacionados no se suman linealmente. Para valor pericial debe considerarse cada "
             "indicador por separado y su convergencia cualitativa, no solo el p-valor agregado."
         ),
+        "methodological_warning_en": (
+            "Fisher's combined probability test assumes independence across tests; correlated "
+            "findings do not add up linearly. For forensic value, each indicator and their "
+            "qualitative convergence must be evaluated individually, not solely the aggregate p-value."
+        ),
     }

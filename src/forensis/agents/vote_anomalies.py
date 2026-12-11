@@ -48,6 +48,16 @@ class VoteAnomalyAgent(BaseAgent):
                     severity=self._severity_from_p(p),
                     statistics={"chi2": chi2, "p_benford": p, "n": int(len(nums))},
                     methodology="Chi-cuadrado de conformidad con Benford (primer dígito).",
+                    translations={
+                        "en": {
+                            "title": f"Distribution of '{col}' violates Benford's law",
+                            "description": (
+                                f"Leading digits of '{col}' deviate from Benford's law "
+                                f"(chi2={chi2:.1f}, p={p:.3g}), a pattern typical of fabricated data."
+                            ),
+                            "methodology": "Chi-squared goodness-of-fit test against Benford's law (first digit).",
+                        }
+                    },
                 ))
 
         if rating_col is None:
@@ -86,5 +96,16 @@ class VoteAnomalyAgent(BaseAgent):
                     "distribución": {int(k): int(v) for k, v in ratings.value_counts().sort_index().items()},
                 },
                 methodology="Test binomial bilateral de proporción de extremos vs. 40% de referencia.",
+                translations={
+                    "en": {
+                        "title": "Anomalous rating distribution (concentration at extremes)",
+                        "description": (
+                            f"{(extreme_share*100):.1f}% of ratings are extreme (1 or 5), "
+                            f"compared to ~40% expected in spontaneous reviews (p = {p_extreme:.3g}); "
+                            f"mean={mean:.2f}, variance={var:.2f}."
+                        ),
+                        "methodology": "Two-sided binomial test of extreme-rating share vs. 40% reference.",
+                    }
+                },
             ))
         return findings

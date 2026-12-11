@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from forensis.orchestrator import analyze, detect_kind  # noqa: E402
 from forensis.agents.review_bots import BotTimingAgent  # noqa: E402
 from forensis.agents.utils import fisher_combine, benford_chi2  # noqa: E402
+from forensis.evidence.report import render_html, write_report  # noqa: E402
 
 
 def _bot_reviews_df() -> pd.DataFrame:
@@ -56,6 +57,40 @@ def test_full_pipeline_reviews():
     assert case.findings is not None
     assert case.combined_evidence["n_findings"] >= 0
     assert case.custody is not None and case.custody.row_count == len(df)
+
+
+def test_bilingual_html_reports():
+    import tempfile
+    df = _bot_reviews_df()
+    case = analyze(df, source_description="test.csv", kind="reviews")
+    html_es = render_html(case, lang="es")
+    html_en = render_html(case, lang="en")
+    assert '<html lang="es">' in html_es
+    assert '<html lang="en">' in html_en
+    assert "Informe pericial de análisis forense de datos" in html_es
+    assert "Forensic Data Analysis Expert Report" in html_en
+    assert "Bot-like activity" in html_en
+    assert f"informe_{case.case_id}_en.html" in html_es
+    assert f"informe_{case.case_id}.html" in html_en
+
+    with tempfile.TemporaryDirectory() as tmp:
+        paths = write_report(case, Path(tmp))
+        assert paths["html"].exists()
+        assert paths["html_en"].exists()
+        assert paths["json"].exists()
+
+
+def test_strict_json_serialization_no_nan():
+    import json
+    from forensis.orchestrator import analyze_file
+
+    root = Path(__file__).resolve().parents[1]
+    for name in ("demo_reviews.csv", "demo_accounting.csv"):
+        p = root / "data" / name
+        if p.exists():
+            case = analyze_file(p)
+            payload = json.dumps(case.to_dict(), allow_nan=False)
+            assert case.case_id in payload
 
 
 if __name__ == "__main__":

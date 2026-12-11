@@ -70,3 +70,100 @@ def benford_chi2(values: pd.Series) -> tuple[float, float]:
 
 def to_datetime_series(series: pd.Series) -> pd.Series:
     return pd.to_datetime(series, errors="coerce", utc=True).dropna().sort_values()
+
+
+CANONICAL_COLUMNS: dict[str, dict] = {
+    "timestamp": {
+        "aliases": ["timestamp", "fecha", "created_at", "date", "posted_at", "publicado",
+                    "fecha_gasto", "posting_date"],
+        "kinds": ["reviews", "accounting"],
+        "label_es": "Fecha / hora (timestamp)",
+        "label_en": "Date / time (timestamp)",
+    },
+    "user_id": {
+        "aliases": ["user_id", "usuario", "author", "author_id", "username", "employee", "empleado"],
+        "kinds": ["reviews", "accounting"],
+        "label_es": "Usuario / empleado (user_id)",
+        "label_en": "User / employee (user_id)",
+    },
+    "text": {
+        "aliases": ["text", "comentario", "comment", "body", "review", "texto"],
+        "kinds": ["reviews"],
+        "label_es": "Texto / comentario (text)",
+        "label_en": "Text / comment (text)",
+    },
+    "rating": {
+        "aliases": ["rating", "voto", "stars", "estrellas", "puntuacion", "score"],
+        "kinds": ["reviews"],
+        "label_es": "Calificación / voto (rating)",
+        "label_en": "Rating / vote (rating)",
+    },
+    "business_id": {
+        "aliases": ["business_id", "negocio", "business", "store", "empresa", "producto"],
+        "kinds": ["reviews"],
+        "label_es": "Negocio / producto (business_id)",
+        "label_en": "Business / product (business_id)",
+    },
+    "amount": {
+        "aliases": ["amount", "importe", "monto", "valor", "cantidad"],
+        "kinds": ["accounting"],
+        "label_es": "Importe (amount)",
+        "label_en": "Amount (amount)",
+    },
+    "vendor": {
+        "aliases": ["vendor", "proveedor", "merchant", "establecimiento", "payee"],
+        "kinds": ["accounting"],
+        "label_es": "Proveedor (vendor)",
+        "label_en": "Vendor (vendor)",
+    },
+    "debit": {
+        "aliases": ["debit", "debe", "debito", "cargo"],
+        "kinds": ["accounting"],
+        "label_es": "Débito / Debe (debit)",
+        "label_en": "Debit (debit)",
+    },
+    "credit": {
+        "aliases": ["credit", "haber", "credito", "abono"],
+        "kinds": ["accounting"],
+        "label_es": "Crédito / Haber (credit)",
+        "label_en": "Credit (credit)",
+    },
+    "account": {
+        "aliases": ["account", "cuenta", "account_name", "ledger_account"],
+        "kinds": ["accounting"],
+        "label_es": "Cuenta contable (account)",
+        "label_en": "Ledger account (account)",
+    },
+}
+
+
+def suggest_column_mapping(df: pd.DataFrame) -> dict[str, str]:
+    """Sugiere el mapeo {rol_canonico: columna_real} usando heurística de nombres."""
+    mapping: dict[str, str] = {}
+    for canonical, spec in CANONICAL_COLUMNS.items():
+        col = find_column(df, spec["aliases"], required=False)
+        if col is not None:
+            mapping[canonical] = str(col)
+    return mapping
+
+
+def apply_column_mapping(df: pd.DataFrame, mapping: dict[str, str] | None) -> pd.DataFrame:
+    """Aplica un mapeo {rol_canonico: columna_real} devolviendo una copia con columnas renombradas."""
+    if not mapping:
+        return df
+    rename_map: dict[str, str] = {}
+    used_targets: set[str] = set()
+    for canonical, actual in mapping.items():
+        if not actual or canonical not in CANONICAL_COLUMNS:
+            continue
+        if actual in df.columns and actual != canonical and canonical not in used_targets:
+            rename_map[actual] = canonical
+            used_targets.add(canonical)
+    if not rename_map:
+        return df
+    # Evitar colisiones si ya existe una columna con el nombre destino
+    out = df.copy()
+    for src, dst in rename_map.items():
+        if dst in out.columns and dst != src:
+            out = out.drop(columns=[dst])
+    return out.rename(columns=rename_map)

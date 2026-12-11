@@ -59,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         "findings": len(case.findings),
         "grado_evidencia": case.combined_evidence.get("grado_evidencia"),
         "informe_html": str(paths["html"]),
+        "report_html_en": str(paths["html_en"]),
         "expediente_json": str(paths["json"]),
     }, ensure_ascii=False, indent=2))
     return 0

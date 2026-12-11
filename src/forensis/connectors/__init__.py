@@ -25,10 +25,31 @@ def load_table(source: str, **kwargs: Any) -> pd.DataFrame:
     return _load_file(Path(source))
 
 
+def _read_csv_flexible(path: Path) -> pd.DataFrame:
+    """Lee CSV tolerando delimitadores alternativos (;, tab) y codificaciones latin-1."""
+    for encoding in ("utf-8-sig", "utf-8", "latin-1"):
+        try:
+            df = pd.read_csv(path, encoding=encoding)
+            if df.shape[1] == 1:
+                # Posible delimitador ';' o '\t'
+                alt = pd.read_csv(path, sep=None, engine="python", encoding=encoding)
+                if alt.shape[1] > 1:
+                    return alt
+            return df
+        except UnicodeDecodeError:
+            continue
+        except pd.errors.ParserError:
+            try:
+                return pd.read_csv(path, sep=None, engine="python", encoding=encoding)
+            except Exception:
+                continue
+    return pd.read_csv(path, sep=None, engine="python", encoding="latin-1")
+
+
 def _load_file(path: Path) -> pd.DataFrame:
     suffix = path.suffix.lower()
     if suffix == ".csv":
-        return pd.read_csv(path)
+        return _read_csv_flexible(path)
     if suffix in (".xlsx", ".xls"):
         return pd.read_excel(path)
     if suffix in (".sas7bdat",):

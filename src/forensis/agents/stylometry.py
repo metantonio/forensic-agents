@@ -150,6 +150,20 @@ class StylometryAgent(BaseAgent):
                 samples=self._safe_records(work[work[user_col].isin(cluster)]),
                 methodology=("TF-IDF (bigramas, stopwords español) + similitud coseno entre cuentas "
                              "y test de permutación de 500 reasignaciones."),
+                translations={
+                    "en": {
+                        "title": "Distinct accounts with abnormally similar writing style",
+                        "description": (
+                            f"{len(cluster)} accounts share phrasing and writing structure above "
+                            f"chance (mean similarity {mean_sim:.2f}; permutation p = {p_perm:.4g}). "
+                            "Compatible with a single person operating multiple accounts."
+                        ),
+                        "methodology": (
+                            "TF-IDF (bigrams + character n-grams) + cosine similarity across accounts "
+                            "and a 500-reassignment permutation test."
+                        ),
+                    }
+                },
             ))
         return findings
 

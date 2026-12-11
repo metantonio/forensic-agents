@@ -40,7 +40,11 @@ async def analyze_upload(file: UploadFile = File(...), tipo: str = Form("auto"))
     kind = None if tipo == "auto" else tipo
     case = analyze(df, source_description=file.filename or "subida", input_bytes=payload, kind=kind)
     paths = write_report(case, REPORTS_DIR)
-    return JSONResponse(content={**case.to_dict(), "report_url": f"/reports/{paths['html'].name}"})
+    return JSONResponse(content={
+        **case.to_dict(),
+        "report_url": f"/reports/{paths['html'].name}",
+        "report_url_en": f"/reports/{paths['html_en'].name}",
+    })
 
 
 @app.post("/api/analyze-url")
@@ -52,7 +56,11 @@ def analyze_url(source: str = Form(...), tipo: str = Form("auto")) -> JSONRespon
     kind = None if tipo == "auto" else tipo
     case = analyze(df, source_description=source, kind=kind)
     paths = write_report(case, REPORTS_DIR)
-    return JSONResponse(content={**case.to_dict(), "report_url": f"/reports/{paths['html'].name}"})
+    return JSONResponse(content={
+        **case.to_dict(),
+        "report_url": f"/reports/{paths['html'].name}",
+        "report_url_en": f"/reports/{paths['html_en'].name}",
+    })
 
 
 app.mount("/reports", StaticFiles(directory=str(REPORTS_DIR), check_dir=False), name="reports")

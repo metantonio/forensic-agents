@@ -52,6 +52,8 @@ def analyze(df: pd.DataFrame, source_description: str = "", input_bytes: bytes |
     if not agents:
         case.summary = ("No se pudo identificar el tipo de dataset (reseñas o contabilidad); "
                         "no se ejecutaron agentes. Especifica `kind` explícitamente.")
+        case.summary_en = ("Could not identify the dataset kind (reviews or accounting); "
+                           "no agents were executed. Specify `kind` explicitly.")
         return case
 
     dataset_id = source_description or "dataset"
@@ -67,11 +69,24 @@ def analyze(df: pd.DataFrame, source_description: str = "", input_bytes: bytes |
 
     n = len(case.findings)
     grade = case.combined_evidence.get("grado_evidencia")
+    grade_en = {
+        "muy fuerte": "very strong",
+        "fuerte": "strong",
+        "moderada": "moderate",
+        "insuficiente": "insufficient",
+        "sin evidencia": "no evidence",
+    }.get(str(grade), str(grade))
     case.summary = (
         f"Se ejecutaron {len(agents)} agentes sobre {len(df)} registros. "
         f"Hallazgos: {n}. Grado de evidencia agregado: {grade}."
         + (" Los indicadores sugieren patrones compatibles con manipulación; "
            "revise el detalle y la convergencia multiagente." if n else "")
+    )
+    case.summary_en = (
+        f"{len(agents)} agents ran on {len(df)} records. "
+        f"Findings: {n}. Aggregate evidence grade: {grade_en}."
+        + (" Indicators suggest patterns compatible with manipulation; "
+           "review the detailed findings and multi-agent convergence." if n else "")
     )
     return case
 

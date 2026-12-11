@@ -26,13 +26,16 @@ DEFAULT_PROFILES = {
     "swimwear": {"keywords": ["swimwear", "traje de baño", "bañador", "bikini", "gorra de baño",
                               "vestido de baño", "maillot"],
                  "plausible_months": [5, 6, 7, 8],       # May–Ago
-                 "label": "trajes de baño / playa"},
+                 "label": "trajes de baño / playa",
+                 "label_en": "swimwear / beach"},
     "ski": {"keywords": ["pista de esquí", "esquí", "snow", "pista nevada", "remont"],
             "plausible_months": [12, 1, 2, 3],
-            "label": "esquí / nieve"},
+            "label": "esquí / nieve",
+            "label_en": "ski / snow"},
     "heating": {"keywords": ["caldera", "calefacción", "chimenea", "estufa"],
                 "plausible_months": [10, 11, 12, 1, 2, 3],
-                "label": "calefacción"},
+                "label": "calefacción",
+                "label_en": "heating"},
 }
 
 
@@ -110,6 +113,21 @@ class SeasonalityAgent(BaseAgent):
                         methodology=("Test de Poisson unilateral: reseñas del perfil fuera de "
                                      "temporada vs. esperado según proporción de tráfico "
                                      "general del dataset en esos meses."),
+                        translations={
+                            "en": {
+                                "title": f"Off-season {prof['label_en']} reviews",
+                                "description": (
+                                    f"{n_off} of {n_total} reviews related to {prof['label_en']} were "
+                                    f"posted outside plausible months ({prof['plausible_months']}); "
+                                    f"expected from overall traffic: {expected_off:.1f}. "
+                                    f"p = {p_val:.3g}."
+                                ),
+                                "methodology": (
+                                    "One-sided Poisson test: off-season profile reviews vs. expected "
+                                    "count based on the dataset's overall traffic share in those months."
+                                ),
+                            }
+                        },
                     ))
 
         # --- 2) Detección genérica por negocio: meses con conteo extremo -------
@@ -148,5 +166,16 @@ class SeasonalityAgent(BaseAgent):
                         },
                         samples=self._safe_records(grp[grp["_month"] == extreme.index[0]]),
                         methodology="Conteo mensual vs. Poisson con tasa media del propio negocio.",
+                        translations={
+                            "en": {
+                                "title": "Statistically anomalous monthly review spike",
+                                "description": (
+                                    f"Business '{biz}' concentrated {int(extreme.max())} reviews in month "
+                                    f"{int(extreme.index[0])} vs. {expected:.1f} expected "
+                                    f"(p = {p_peak:.3g}). Compatible with coordinated campaigns."
+                                ),
+                                "methodology": "Monthly review count vs. Poisson with the business's own mean rate.",
+                            }
+                        },
                     ))
         return findings
