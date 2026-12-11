@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 
 from ..models import CaseFile
@@ -205,6 +206,149 @@ def _localize_stat_key(key: str, lang: str) -> str:
     return STAT_LABELS_EN.get(key, key)
 
 
+def _md_inline(text: str) -> str:
+    s = html.escape(text)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    s = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", s)
+    return s
+
+
+def _split_md_row(line: str) -> list[str]:
+    s = line.strip()
+    if s.startswith("|"):
+        s = s[1:]
+    if s.endswith("|"):
+        s = s[:-1]
+    return [c.strip() for c in s.split("|")]
+
+
+def _is_md_table_sep(line: str) -> bool:
+    s = line.strip()
+    if "|" not in s:
+        return False
+    cells = _split_md_row(s)
+    return bool(cells) and all(bool(re.fullmatch(r":?-{3,}:?", c)) for c in cells)
+
+
+def render_markdown_html(raw: str) -> str:
+    """Convierte Markdown (tablas GFM, encabezados, listas, citas, código, énfasis) a HTML seguro."""
+    text = str(raw or "").strip()
+    if not text:
+        return ""
+    lines = text.splitlines()
+    out: list[str] = []
+    in_ul = False
+    in_ol = False
+    in_code = False
+    code_buf: list[str] = []
+
+    def close_lists() -> None:
+        nonlocal in_ul, in_ol
+        if in_ul:
+            out.append("</ul>")
+            in_ul = False
+        if in_ol:
+            out.append("</ol>")
+            in_ol = False
+
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        tr = line.strip()
+
+        if tr.startswith("```"):
+            close_lists()
+            if not in_code:
+                in_code = True
+                code_buf = []
+            else:
+                out.append("<pre><code>" + html.escape("\n".join(code_buf)) + "</code></pre>")
+                in_code = False
+            i += 1
+            continue
+
+        if in_code:
+            code_buf.append(line)
+            i += 1
+            continue
+
+        if not tr:
+            close_lists()
+            i += 1
+            continue
+
+        # Tabla GFM: fila de cabecera + fila separadora |---|---|
+        if "|" in tr and i + 1 < len(lines) and _is_md_table_sep(lines[i + 1]):
+            close_lists()
+            headers = _split_md_row(tr)
+            i += 2
+            body_rows: list[list[str]] = []
+            while i < len(lines) and "|" in lines[i].strip() and lines[i].strip():
+                body_rows.append(_split_md_row(lines[i]))
+                i += 1
+            thead = "".join(f"<th>{_md_inline(h)}</th>" for h in headers)
+            tbody = "".join(
+                "<tr>" + "".join(f"<td>{_md_inline(c)}</td>" for c in row) + "</tr>"
+                for row in body_rows
+            )
+            out.append(f"<table><thead><tr>{thead}</tr></thead><tbody>{tbody}</tbody></table>")
+            continue
+
+        if re.fullmatch(r"[-*_]{3,}", tr):
+            close_lists()
+            out.append("<hr>")
+            i += 1
+            continue
+
+        hm = re.match(r"^(#{1,4})\s+(.*)$", tr)
+        if hm:
+            close_lists()
+            out.append(f"<h4>{_md_inline(hm.group(2))}</h4>")
+            i += 1
+            continue
+
+        bm = re.match(r"^>\s?(.*)$", tr)
+        if bm:
+            close_lists()
+            out.append(f"<blockquote>{_md_inline(bm.group(1))}</blockquote>")
+            i += 1
+            continue
+
+        um = re.match(r"^[-*•]\s+(.*)$", tr)
+        if um:
+            if in_ol:
+                out.append("</ol>")
+                in_ol = False
+            if not in_ul:
+                out.append("<ul>")
+                in_ul = True
+            out.append(f"<li>{_md_inline(um.group(1))}</li>")
+            i += 1
+            continue
+
+        om = re.match(r"^\d+[.)]\s+(.*)$", tr)
+        if om:
+            if in_ul:
+                out.append("</ul>")
+                in_ul = False
+            if not in_ol:
+                out.append("<ol>")
+                in_ol = True
+            out.append(f"<li>{_md_inline(om.group(1))}</li>")
+            i += 1
+            continue
+
+        close_lists()
+        out.append(f"<p>{_md_inline(tr)}</p>")
+        i += 1
+
+    if in_code:
+        out.append("<pre><code>" + html.escape("\n".join(code_buf)) + "</code></pre>")
+    close_lists()
+    return f'<div class="md">{"".join(out)}</div>'
+
+
 def render_html(case: CaseFile, lang: str = "es") -> str:
     lang = "en" if str(lang).lower().startswith("en") else "es"
     t = COPY[lang]
@@ -287,6 +431,7 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
             head = "".join(f"<th>{esc(str(k))}</th>" for k in f.samples[0].keys())
             samples = (f"<details><summary>{esc(t['samples'])}</summary>"
                        f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></details>")
+        desc_html = render_markdown_html(description)
         findings_html.append(f"""
         <article class="finding" style="border-left:6px solid {color}">
           <div class="sec-head">
@@ -294,7 +439,7 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
             <button type="button" class="llm-btn" data-explain="{esc(sec_key)}">{esc(t['explain_btn'])}</button>
           </div>
           <p class="meta">{esc(t['agent'])}: <b>{esc(f.agent)}</b> · {esc(t['subject'])}: <b>{esc(subject)}</b> · {esc(f.created_at)}</p>
-          <p>{esc(description)}</p>
+          {desc_html}
           <table class="stats"><tbody>{stats_rows}</tbody></table>
           <p class="method"><b>{esc(t['methodology'])}</b> {esc(methodology)}</p>
           {samples}
@@ -356,6 +501,11 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
  .llm-explain-err{{font-family:system-ui,sans-serif;font-size:.85rem;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:.65rem .9rem;border-radius:6px}}
  .md p{{margin:.35rem 0}} .md ul,.md ol{{margin:.35rem 0 .45rem 1.3rem;padding:0}} .md li{{margin:.2rem 0}}
  .md h4{{margin:.65rem 0 .25rem;color:#1e3a8a;font-size:.95rem}} .md code{{background:#e2e8f0;padding:.1rem .3rem;border-radius:4px;font-size:.83rem}}
+ .md pre{{background:#0f172a;color:#e2e8f0;padding:.65rem .8rem;border-radius:6px;overflow-x:auto;font-size:.8rem}}
+ .md pre code{{background:transparent;padding:0;color:inherit}}
+ .md blockquote{{margin:.45rem 0;padding:.35rem .8rem;border-left:4px solid #94a3b8;background:#f1f5f9;color:#334155}}
+ .md hr{{border:none;border-top:1px solid #cbd5e1;margin:.7rem 0}}
+ .md table{{background:#fff}}
  .finding{{background:#f9fafb;padding:1rem 1.2rem;margin:1.2rem 0;border-radius:6px}}
  .sev{{color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:10px;vertical-align:middle}}
  table{{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.85rem}}
@@ -425,6 +575,18 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
   const UI = {ui_strings_json};
   const SECTIONS = JSON.parse(document.getElementById("forensis-sections").textContent || "{{}}");
   function esc(s){{return String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]))}}
+  function splitRow(line){{
+    let s = line.trim();
+    if (s.startsWith("|")) s = s.slice(1);
+    if (s.endsWith("|")) s = s.slice(0, -1);
+    return s.split("|").map(c => c.trim());
+  }}
+  function isTableSep(line){{
+    const s = line.trim();
+    if (!s.includes("|")) return false;
+    const cells = splitRow(s);
+    return cells.length > 0 && cells.every(c => /^:?-{3,}:?$/.test(c));
+  }}
   function renderMd(raw){{
     const text = String(raw ?? "").trim();
     if (!text) return "";
@@ -433,19 +595,46 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
       .replace(/\\*\\*([^*]+)\\*\\*/g, "<strong>$1</strong>")
       .replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
     const lines = text.split(/\\r?\\n/);
-    let out = "", inUl = false, inOl = false;
+    let out = "", inUl = false, inOl = false, inCode = false, codeBuf = [];
     const close = () => {{ if (inUl){{out+="</ul>";inUl=false}} if (inOl){{out+="</ol>";inOl=false}} }};
-    for (const line of lines){{
+    for (let i = 0; i < lines.length; i++){{
+      const line = lines[i];
       const tr = line.trim();
+      if (tr.startsWith("```")){{
+        close();
+        if (!inCode){{ inCode = true; codeBuf = []; }}
+        else {{ out += "<pre><code>"+esc(codeBuf.join("\\n"))+"</code></pre>"; inCode = false; }}
+        continue;
+      }}
+      if (inCode){{ codeBuf.push(line); continue; }}
       if (!tr){{ close(); continue; }}
+      if (tr.includes("|") && i + 1 < lines.length && isTableSep(lines[i + 1])){{
+        close();
+        const headers = splitRow(tr);
+        i += 2;
+        const rows = [];
+        while (i < lines.length && lines[i].trim() && lines[i].includes("|")){{
+          rows.push(splitRow(lines[i]));
+          i += 1;
+        }}
+        i -= 1;
+        out += "<table><thead><tr>"+headers.map(h => "<th>"+inline(h)+"</th>").join("")+"</tr></thead><tbody>"
+          + rows.map(r => "<tr>"+r.map(c => "<td>"+inline(c)+"</td>").join("")+"</tr>").join("")
+          + "</tbody></table>";
+        continue;
+      }}
+      if (/^[-*_]{{3,}}$/.test(tr)){{ close(); out += "<hr>"; continue; }}
       const hm = tr.match(/^(#{{1,4}})\\s+(.*)$/);
       if (hm){{ close(); out += "<h4>"+inline(hm[2])+"</h4>"; continue; }}
+      const bm = tr.match(/^>\\s?(.*)$/);
+      if (bm){{ close(); out += "<blockquote>"+inline(bm[1])+"</blockquote>"; continue; }}
       const um = tr.match(/^[-*•]\\s+(.*)$/);
       if (um){{ if (inOl){{out+="</ol>";inOl=false}} if (!inUl){{out+="<ul>";inUl=true}} out+="<li>"+inline(um[1])+"</li>"; continue; }}
       const om = tr.match(/^\\d+[.)]\\s+(.*)$/);
       if (om){{ if (inUl){{out+="</ul>";inUl=false}} if (!inOl){{out+="<ol>";inOl=true}} out+="<li>"+inline(om[1])+"</li>"; continue; }}
       close(); out += "<p>"+inline(tr)+"</p>";
     }}
+    if (inCode) out += "<pre><code>"+esc(codeBuf.join("\\n"))+"</code></pre>";
     close();
     return '<div class="md">'+out+'</div>';
   }}

@@ -213,6 +213,23 @@ def test_report_explain_buttons_and_endpoint():
         assert "Fisher" in data["explanation"]
 
 
+def test_markdown_table_rendering():
+    from forensis.evidence.report import render_markdown_html
+
+    md = (
+        "### Resumen\n"
+        "| Métrica | Valor |\n"
+        "| --- | ---: |\n"
+        "| **Fisher χ²** | `717.57` |\n"
+        "| p-valor | 1.18e-149 |\n"
+    )
+    out = render_markdown_html(md)
+    assert "<h4>Resumen</h4>" in out
+    assert "<table><thead><tr><th>Métrica</th><th>Valor</th></tr></thead>" in out
+    assert "<strong>Fisher χ²</strong>" in out
+    assert "<code>717.57</code>" in out
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

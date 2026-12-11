@@ -58,6 +58,12 @@
   .md li{margin:.2rem 0;line-height:1.5}
   .md h4,.md h5{margin:.6rem 0 .25rem;color:var(--accent);font-size:.9rem}
   .md code{background:#020617;padding:.1rem .35rem;border-radius:4px;font-size:.82rem}
+  .md pre{background:#020617;padding:.6rem .75rem;border-radius:6px;overflow-x:auto}
+  .md pre code{background:transparent;padding:0}
+  .md blockquote{margin:.4rem 0;padding:.35rem .75rem;border-left:3px solid var(--accent);background:#0b1220;color:var(--muted)}
+  .md hr{border:none;border-top:1px solid var(--border);margin:.65rem 0}
+  .md table{margin:.5rem 0;border:1px solid var(--border)}
+  .md th{background:#0b1220}
   .llm-lists{margin:.55rem 0;padding:.65rem .8rem;background:#0b1220;border:1px solid var(--border);border-radius:6px}
   .llm-lists h4{margin:.3rem 0 .25rem;color:var(--accent);font-size:.84rem}
   .llm-lists ul{margin:.2rem 0 .5rem 1.15rem;padding:0}
@@ -336,6 +342,19 @@ let lastCase = null;
 
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
+function _splitMdRow(line){
+  let s = line.trim();
+  if (s.startsWith("|")) s = s.slice(1);
+  if (s.endsWith("|")) s = s.slice(0, -1);
+  return s.split("|").map(c => c.trim());
+}
+function _isMdTableSep(line){
+  const s = line.trim();
+  if (!s.includes("|")) return false;
+  const cells = _splitMdRow(s);
+  return cells.length > 0 && cells.every(c => /^:?-{3,}:?$/.test(c));
+}
+
 function renderMarkdown(raw){
   const text = String(raw ?? "").trim();
   if (!text) return "";
@@ -344,16 +363,42 @@ function renderMarkdown(raw){
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
   const lines = text.split(/\r?\n/);
-  let html = "", inUl = false, inOl = false;
+  let html = "", inUl = false, inOl = false, inCode = false, codeBuf = [];
   const closeLists = () => {
     if (inUl) { html += "</ul>"; inUl = false; }
     if (inOl) { html += "</ol>"; inOl = false; }
   };
-  for (const line of lines) {
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
     const trimmed = line.trim();
+    if (trimmed.startsWith("```")) {
+      closeLists();
+      if (!inCode) { inCode = true; codeBuf = []; }
+      else { html += `<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`; inCode = false; }
+      continue;
+    }
+    if (inCode) { codeBuf.push(line); continue; }
     if (!trimmed) { closeLists(); continue; }
+    if (trimmed.includes("|") && i + 1 < lines.length && _isMdTableSep(lines[i + 1])) {
+      closeLists();
+      const headers = _splitMdRow(trimmed);
+      i += 2;
+      const rows = [];
+      while (i < lines.length && lines[i].trim() && lines[i].includes("|")) {
+        rows.push(_splitMdRow(lines[i]));
+        i += 1;
+      }
+      i -= 1;
+      html += "<table><thead><tr>" + headers.map(h => `<th>${inline(h)}</th>`).join("") + "</tr></thead><tbody>"
+        + rows.map(r => "<tr>" + r.map(c => `<td>${inline(c)}</td>`).join("") + "</tr>").join("")
+        + "</tbody></table>";
+      continue;
+    }
+    if (/^[-*_]{3,}$/.test(trimmed)) { closeLists(); html += "<hr>"; continue; }
     const hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
     if (hMatch) { closeLists(); html += `<h4>${inline(hMatch[2])}</h4>`; continue; }
+    const bMatch = trimmed.match(/^>\s?(.*)$/);
+    if (bMatch) { closeLists(); html += `<blockquote>${inline(bMatch[1])}</blockquote>`; continue; }
     const ulMatch = trimmed.match(/^[-*•]\s+(.*)$/);
     if (ulMatch) {
       if (inOl) { html += "</ol>"; inOl = false; }
@@ -371,6 +416,7 @@ function renderMarkdown(raw){
     closeLists();
     html += `<p>${inline(trimmed)}</p>`;
   }
+  if (inCode) html += `<pre><code>${esc(codeBuf.join("\n"))}</code></pre>`;
   closeLists();
   return `<div class="md">${html}</div>`;
 }
