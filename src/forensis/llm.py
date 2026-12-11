@@ -38,7 +38,8 @@ class LLMConfig:
     base_url: str = ""
     model: str = ""
     api_key: str = ""
-    timeout: float = 180.0
+    timeout: float = 600.0
+    lang: str = "es"
 
     @classmethod
     def from_dict(cls, data: dict[str, Any] | None = None) -> "LLMConfig":
@@ -69,7 +70,11 @@ class LLMConfig:
         default_timeout = 600.0 if _is_local_url(base_url) else 120.0
         raw_timeout = d.get("timeout") or os.getenv("FORENSIS_LLM_TIMEOUT")
         timeout = float(raw_timeout) if raw_timeout else default_timeout
-        return cls(provider=provider, base_url=base_url, model=model, api_key=api_key, timeout=timeout)
+        lang = "en" if str(d.get("lang") or "es").lower().startswith("en") else "es"
+        return cls(
+            provider=provider, base_url=base_url, model=model,
+            api_key=api_key, timeout=timeout, lang=lang,
+        )
 
 
 def _strip_think_tags(text: str) -> str:
@@ -313,11 +318,14 @@ def _compact_value(val: Any, max_items: int = 5, max_str: int = 160) -> Any:
 
 def analyze_findings_llm(case: CaseFile, config: LLMConfig, max_prompt_chars: int = 6000) -> Finding:
     """Genera una síntesis forense cualitativa bilingüe sobre los hallazgos estadísticos."""
+    target_lang_name = "English" if config.lang == "en" else "Spanish"
     system_prompt = (
         "You are a senior forensic data auditor assisting an expert witness. "
         "Synthesize the statistical findings concisely and conservatively: NEVER claim mathematical "
         "proof of fraud or astronomical probabilities. Focus on cross-indicator convergence, plausible "
         "benign explanations, and concrete external verification steps (logs, invoices, IPs, ERP). "
+        f"Write 'hypotheses' and 'recommended_checks' in {target_lang_name}. "
+        "You may use light Markdown formatting (bold, bullet points) inside summaries. "
         "Return ONLY valid JSON with keys: "
         '{"title_es": str, "title_en": str, "summary_es": str, "summary_en": str, '
         '"severity": "info"|"bajo"|"medio"|"alto", '

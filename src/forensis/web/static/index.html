@@ -49,6 +49,19 @@
   .llm-box{margin-top:.9rem;padding:.85rem;background:var(--card);border:1px solid var(--border);border-radius:8px}
   .llm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.65rem}
   .llm-grid input,.llm-grid select{width:100%}
+  .loading-banner{display:none;align-items:center;gap:.9rem;background:#0c4a6e;border:1px solid var(--accent);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1.1rem}
+  .loading-banner.show{display:flex}
+  .spin{width:22px;height:22px;border:3px solid rgba(56,189,248,.28);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .md p{margin:.35rem 0;line-height:1.55}
+  .md ul,.md ol{margin:.35rem 0 .45rem 1.2rem;padding:0}
+  .md li{margin:.2rem 0;line-height:1.5}
+  .md h4,.md h5{margin:.6rem 0 .25rem;color:var(--accent);font-size:.9rem}
+  .md code{background:#020617;padding:.1rem .35rem;border-radius:4px;font-size:.82rem}
+  .llm-lists{margin:.55rem 0;padding:.65rem .8rem;background:#0b1220;border:1px solid var(--border);border-radius:6px}
+  .llm-lists h4{margin:.3rem 0 .25rem;color:var(--accent);font-size:.84rem}
+  .llm-lists ul{margin:.2rem 0 .5rem 1.15rem;padding:0}
+  .llm-lists li{margin:.2rem 0;font-size:.85rem}
 </style>
 </head>
 <body>
@@ -160,6 +173,15 @@
     </details>
   </section>
 
+  <!-- Loading banner -->
+  <div id="loadingBanner" class="loading-banner" role="status" aria-live="polite">
+    <div class="spin"></div>
+    <div>
+      <div id="loadingTitle" style="font-weight:600">Analizando…</div>
+      <div id="loadingSub" class="muted" style="color:#bae6fd"></div>
+    </div>
+  </div>
+
   <!-- 4. Resultados -->
   <section class="panel" id="results" style="display:none">
     <h2 style="margin-top:0" data-i18n="resultsTitle">Resultados</h2>
@@ -182,6 +204,13 @@ const I18N = {
     btnInspect: "Inspeccionar columnas",
     btnRun: "Ejecutar agentes",
     spinner: "Analizando… los test estadísticos pueden tardar unos segundos.",
+    loadingStats: "Ejecutando agentes estadísticos…",
+    loadingLlm: "Ejecutando agentes estadísticos y esperando respuesta del LLM…",
+    loadingElapsed: (s, hasLlm) => hasLlm
+      ? `Tiempo transcurrido: ${s}s · Los modelos locales con razonamiento pueden tardar 1–3 minutos.`
+      : `Tiempo transcurrido: ${s}s`,
+    hypothesesTitle: "Hipótesis",
+    checksTitle: "Comprobaciones externas recomendadas",
     s2Title: "2 · O conectar una fuente",
     uriLabel: "URI: archivo, SQL (postgresql://…), MongoDB (mongodb://…) o API JSON (https://…)",
     typeShort: "Tipo",
@@ -238,6 +267,13 @@ const I18N = {
     btnInspect: "Inspect columns",
     btnRun: "Run agents",
     spinner: "Analyzing… statistical tests may take a few seconds.",
+    loadingStats: "Running statistical agents…",
+    loadingLlm: "Running statistical agents and waiting for the LLM response…",
+    loadingElapsed: (s, hasLlm) => hasLlm
+      ? `Elapsed: ${s}s · Local reasoning models may take 1–3 minutes.`
+      : `Elapsed: ${s}s`,
+    hypothesesTitle: "Hypotheses",
+    checksTitle: "Recommended external checks",
     s2Title: "2 · Or connect a data source",
     uriLabel: "URI: file path, SQL (postgresql://…), MongoDB (mongodb://…), or JSON API (https://…)",
     typeShort: "Type",
@@ -300,6 +336,45 @@ let lastCase = null;
 
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
+function renderMarkdown(raw){
+  const text = String(raw ?? "").trim();
+  if (!text) return "";
+  const inline = (line) => esc(line)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  const lines = text.split(/\r?\n/);
+  let html = "", inUl = false, inOl = false;
+  const closeLists = () => {
+    if (inUl) { html += "</ul>"; inUl = false; }
+    if (inOl) { html += "</ol>"; inOl = false; }
+  };
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!trimmed) { closeLists(); continue; }
+    const hMatch = trimmed.match(/^(#{1,4})\s+(.*)$/);
+    if (hMatch) { closeLists(); html += `<h4>${inline(hMatch[2])}</h4>`; continue; }
+    const ulMatch = trimmed.match(/^[-*•]\s+(.*)$/);
+    if (ulMatch) {
+      if (inOl) { html += "</ol>"; inOl = false; }
+      if (!inUl) { html += "<ul>"; inUl = true; }
+      html += `<li>${inline(ulMatch[1])}</li>`;
+      continue;
+    }
+    const olMatch = trimmed.match(/^\d+[.)]\s+(.*)$/);
+    if (olMatch) {
+      if (inUl) { html += "</ul>"; inUl = false; }
+      if (!inOl) { html += "<ol>"; inOl = true; }
+      html += `<li>${inline(olMatch[1])}</li>`;
+      continue;
+    }
+    closeLists();
+    html += `<p>${inline(trimmed)}</p>`;
+  }
+  closeLists();
+  return `<div class="md">${html}</div>`;
+}
+
 function getLlmConfig(){
   return {
     provider: document.getElementById("llmProvider").value,
@@ -307,6 +382,7 @@ function getLlmConfig(){
     model: document.getElementById("llmModel").value.trim(),
     api_key: document.getElementById("llmApiKey").value.trim(),
     enabled: Boolean(agentEnabled["llm_forensic_analyst"]),
+    lang: currentLang,
   };
 }
 
@@ -460,14 +536,27 @@ function renderCase(data){
   const rows = (data.findings || []).map(f => {
     const sevLabel = t.sev[f.severity] || f.severity;
     const openAttr = f.agent === "llm_forensic_analyst" ? "open" : "";
+    const st = f.statistics || {};
+    let extraLists = "";
+    if (f.agent === "llm_forensic_analyst") {
+      const hyps = Array.isArray(st.hypotheses) ? st.hypotheses : [];
+      const checks = Array.isArray(st.recommended_checks) ? st.recommended_checks : [];
+      if (hyps.length || checks.length) {
+        extraLists = `<div class="llm-lists">`
+          + (hyps.length ? `<h4>${esc(t.hypothesesTitle)}</h4><ul>${hyps.map(h => `<li>${renderMarkdown(h)}</li>`).join("")}</ul>` : "")
+          + (checks.length ? `<h4>${esc(t.checksTitle)}</h4><ul>${checks.map(c => `<li>${renderMarkdown(c)}</li>`).join("")}</ul>` : "")
+          + `</div>`;
+      }
+    }
     return `
     <tr>
       <td><span class="sev sev-${esc(f.severity)}">${esc(sevLabel)}</span></td>
       <td><b>${esc(localizedFinding(f, "title"))}</b><br><span class="muted">${esc(f.subject)} · ${esc(t.agentLabel)} ${esc(f.agent)}</span>
         <details ${openAttr}><summary>${esc(t.testsSummary)}</summary>
-          <pre>${esc(JSON.stringify(f.statistics, null, 1))}</pre>
+          ${renderMarkdown(localizedFinding(f, "description"))}
+          ${extraLists}
           <p class="muted">${esc(localizedFinding(f, "methodology"))}</p>
-          <p>${esc(localizedFinding(f, "description"))}</p></details></td>
+          <pre>${esc(JSON.stringify(st, null, 1))}</pre></details></td>
     </tr>`;
   }).join("");
 
@@ -496,15 +585,44 @@ async function inspectData(fd, btn){
   }
 }
 
+let loadingTimer = null;
+
+function showLoading(hasLlm){
+  const banner = document.getElementById("loadingBanner");
+  const titleEl = document.getElementById("loadingTitle");
+  const subEl = document.getElementById("loadingSub");
+  const t = I18N[currentLang];
+  let sec = 0;
+  titleEl.textContent = hasLlm ? t.loadingLlm : t.loadingStats;
+  subEl.textContent = t.loadingElapsed(sec, hasLlm);
+  banner.classList.add("show");
+  banner.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  clearInterval(loadingTimer);
+  loadingTimer = setInterval(() => {
+    sec += 1;
+    const cur = I18N[currentLang];
+    titleEl.textContent = hasLlm ? cur.loadingLlm : cur.loadingStats;
+    subEl.textContent = cur.loadingElapsed(sec, hasLlm);
+  }, 1000);
+}
+
+function hideLoading(){
+  clearInterval(loadingTimer);
+  loadingTimer = null;
+  document.getElementById("loadingBanner").classList.remove("show");
+}
+
 async function postAnalyze(url, fd, btn){
   fd.set("enabled_agents", JSON.stringify(getEnabledAgents()));
   fd.set("context_json", JSON.stringify(getContextPayload()));
   if (Object.keys(currentMapping).length) {
     fd.set("column_mapping", JSON.stringify(currentMapping));
   }
+  const hasLlm = Boolean(agentEnabled["llm_forensic_analyst"]);
   const sp = document.getElementById("spinner");
   sp.style.display = "inline";
   btn.disabled = true;
+  showLoading(hasLlm);
   try{
     const r = await fetch(url, {method:"POST", body:fd});
     if(!r.ok){
@@ -516,6 +634,7 @@ async function postAnalyze(url, fd, btn){
   }catch(e){
     alert(I18N[currentLang].netError + e);
   }finally{
+    hideLoading();
     sp.style.display = "none";
     btn.disabled = false;
   }
