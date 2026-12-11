@@ -93,6 +93,97 @@ def test_strict_json_serialization_no_nan():
             assert case.case_id in payload
 
 
+def test_column_mapping_and_semicolon_csv():
+    import tempfile
+    from forensis.connectors import load_table
+
+    t0 = datetime(2025, 3, 10, 2, 0)
+    lines = ["cod_cli;fec_op;txt_msg;nota"]
+    for i in range(60):
+        lines.append(f"bot;{(t0 + timedelta(seconds=60 * i)).isoformat()};genial {i};5")
+    for i in range(30):
+        lines.append(f"h{i};{(t0 + timedelta(days=i * 3)).isoformat()};normal {i};4")
+
+    with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, encoding="utf-8") as tmp:
+        tmp.write("\n".join(lines))
+        tmp_path = Path(tmp.name)
+    try:
+        df = load_table(str(tmp_path))
+        assert list(df.columns) == ["cod_cli", "fec_op", "txt_msg", "nota"]
+        # Sin mapeo no se detecta el tipo
+        assert detect_kind(df) == "unknown"
+        # Con mapeo manual sí se detecta y ejecuta timing_bots
+        mapping = {"user_id": "cod_cli", "timestamp": "fec_op", "text": "txt_msg", "rating": "nota"}
+        case = analyze(df, source_description="custom.csv", column_mapping=mapping,
+                       enabled_agents=["timing_bots"])
+        assert case.dataset_kind == "reviews"
+        assert any(f.agent == "timing_bots" and f.subject == "bot" for f in case.findings)
+        assert all(f.agent == "timing_bots" for f in case.findings)
+    finally:
+        tmp_path.unlink(missing_ok=True)
+
+
+def test_llm_helpers_mocked():
+    import json
+    from unittest.mock import patch
+    from forensis.llm import LLMConfig, analyze_findings_llm, suggest_column_mapping_llm
+
+    cfg = LLMConfig(provider="ollama", model="llama3.2")
+    fake_map = json.dumps({
+        "detected_kind": "accounting",
+        "mapping": {"timestamp": "fec_op", "amount": "val_neto", "vendor": "prov_id", "invalid_role": "x"},
+        "notes": "Mapped Spanish abbreviations",
+    })
+    with patch("forensis.llm.llm_chat", return_value=fake_map):
+        res = suggest_column_mapping_llm(["fec_op", "val_neto", "prov_id"], [], cfg)
+        assert res["detected_kind"] == "accounting"
+        assert res["mapping"] == {"timestamp": "fec_op", "amount": "val_neto", "vendor": "prov_id"}
+
+    case = analyze(_bot_reviews_df(), source_description="test.csv", kind="reviews")
+    fake_analysis = json.dumps({
+        "title_es": "Síntesis pericial LLM",
+        "title_en": "LLM forensic synthesis",
+        "summary_es": "Convergencia temporal compatible con automatización.",
+        "summary_en": "Temporal convergence compatible with automation.",
+        "severity": "medio",
+        "hypotheses": ["Automated script posting"],
+        "recommended_checks": ["Inspect server access logs and IP addresses"],
+    })
+    with patch("forensis.llm.llm_chat", return_value=fake_analysis):
+        finding = analyze_findings_llm(case, cfg)
+        assert finding.agent == "llm_forensic_analyst"
+        assert finding.localized("title", "en") == "LLM forensic synthesis"
+        assert finding.statistics["recommended_checks"] == ["Inspect server access logs and IP addresses"]
+
+    # Fallback cuando el LLM local responde en texto plano o con etiquetas <think>
+    with patch("forensis.llm.llm_chat", return_value="<think>razonando...</think>Convergencia alta entre agentes."):
+        finding_plain = analyze_findings_llm(case, cfg)
+        assert finding_plain.agent == "llm_forensic_analyst"
+        assert "Convergencia alta" in finding_plain.description
+
+
+def test_web_api_agents_and_inspect():
+    from fastapi.testclient import TestClient
+    from forensis.web.app import app
+
+    client = TestClient(app)
+    r_agents = client.get("/api/agents")
+    assert r_agents.status_code == 200
+    body = r_agents.json()
+    names = {a["name"] for a in body["agents"]}
+    assert "timing_bots" in names and "llm_forensic_analyst" in names
+    assert "timestamp" in body["canonical_columns"]
+
+    root = Path(__file__).resolve().parents[1]
+    demo = root / "data" / "demo_reviews.csv"
+    if demo.exists():
+        r_ins = client.post("/api/inspect", data={"source": str(demo)})
+        assert r_ins.status_code == 200
+        ins = r_ins.json()
+        assert ins["detected_kind"] == "reviews"
+        assert "timestamp" in ins["suggested_mapping"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

@@ -71,6 +71,7 @@ SUBJECT_LABELS_EN = {
     "cuadre_global": "global_balance",
     "saldos_negativos": "negative_balances",
     "distribución_de_votos": "vote_distribution",
+    "sintesis_llm": "llm_synthesis",
 }
 
 SUBJECT_PREFIXES_EN = {
