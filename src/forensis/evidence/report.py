@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 from pathlib import Path
 
 from ..models import CaseFile
@@ -113,6 +114,10 @@ COPY = {
         "subject": "Sujeto",
         "methodology": "Metodología:",
         "samples": "Registros de ejemplo",
+        "explain_btn": "✨ Explicar con LLM",
+        "explain_loading": "Consultando al LLM…",
+        "explain_heading": "Explicación del LLM",
+        "explain_offline": "Abre este informe desde el servidor Forensis (http://127.0.0.1:8000) para usar la explicación con LLM.",
         "s4_title": "4. Alcance y limitaciones (deber de transparencia pericial)",
         "s4_items": [
             (
@@ -160,6 +165,10 @@ COPY = {
         "subject": "Subject",
         "methodology": "Methodology:",
         "samples": "Sample records",
+        "explain_btn": "✨ Explain with LLM",
+        "explain_loading": "Querying LLM…",
+        "explain_heading": "LLM Explanation",
+        "explain_offline": "Open this report from the Forensis web server (http://127.0.0.1:8000) to use LLM explanations.",
         "s4_title": "4. Scope and Limitations (Forensic Transparency Duty)",
         "s4_items": [
             (
@@ -201,15 +210,72 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
     t = COPY[lang]
     esc = html.escape
     ce = case.combined_evidence
+    custody = case.custody
+
+    sections_data: dict[str, dict] = {
+        "custody": {
+            "title": t["s1_title"],
+            "payload": custody.to_dict() if custody else {},
+        },
+        "summary": {
+            "title": t["s2_title"],
+            "payload": {
+                "dataset_kind": case.dataset_kind,
+                "summary": (case.summary_en or case.summary) if lang == "en" else case.summary,
+                "combined_evidence": ce,
+            },
+        },
+        "findings_overview": {
+            "title": t["s3_title"],
+            "payload": {
+                "dataset_kind": case.dataset_kind,
+                "n_findings": len(case.findings),
+                "findings": [
+                    {
+                        "agent": f.agent,
+                        "subject": _localize_subject(f.subject, lang),
+                        "severity": SEV_LABELS_EN.get(f.severity, f.severity) if lang == "en" else f.severity,
+                        "title": f.localized("title", lang),
+                        "description": f.localized("description", lang),
+                        "methodology": f.localized("methodology", lang),
+                        "statistics": f.statistics,
+                    }
+                    for f in case.findings[:12]
+                ],
+            },
+        },
+        "limitations": {
+            "title": t["s4_title"],
+            "payload": {
+                "dataset_kind": case.dataset_kind,
+                "combined_evidence": ce,
+                "note": "Explain forensic limitations of p-values, Fisher's independence assumption, and legal evidentiary weight.",
+            },
+        },
+    }
 
     findings_html = []
-    for f in case.findings:
+    for idx, f in enumerate(case.findings):
         color = SEV_COLOR.get(f.severity, "#6b7280")
         sev_label = SEV_LABELS_EN.get(f.severity, f.severity) if lang == "en" else f.severity
         title = f.localized("title", lang)
         description = f.localized("description", lang)
         methodology = f.localized("methodology", lang)
         subject = _localize_subject(f.subject, lang)
+        sec_key = f"finding_{idx}"
+        sections_data[sec_key] = {
+            "title": f"{title} ({f.agent} · {subject})",
+            "payload": {
+                "agent": f.agent,
+                "subject": subject,
+                "severity": sev_label,
+                "title": title,
+                "description": description,
+                "methodology": methodology,
+                "statistics": f.statistics,
+                "samples": f.samples[:5],
+            },
+        }
 
         stats_rows = "".join(
             f"<tr><td>{esc(_localize_stat_key(str(k), lang))}</td><td>{esc(str(v))}</td></tr>"
@@ -223,12 +289,16 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
                        f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></details>")
         findings_html.append(f"""
         <article class="finding" style="border-left:6px solid {color}">
-          <h3>{esc(title)} <span class="sev" style="background:{color}">{esc(sev_label.upper())}</span></h3>
+          <div class="sec-head">
+            <h3>{esc(title)} <span class="sev" style="background:{color}">{esc(sev_label.upper())}</span></h3>
+            <button type="button" class="llm-btn" data-explain="{esc(sec_key)}">{esc(t['explain_btn'])}</button>
+          </div>
           <p class="meta">{esc(t['agent'])}: <b>{esc(f.agent)}</b> · {esc(t['subject'])}: <b>{esc(subject)}</b> · {esc(f.created_at)}</p>
           <p>{esc(description)}</p>
           <table class="stats"><tbody>{stats_rows}</tbody></table>
           <p class="method"><b>{esc(t['methodology'])}</b> {esc(methodology)}</p>
           {samples}
+          <div class="llm-slot" id="slot-{esc(sec_key)}"></div>
         </article>""")
 
     conv = ce.get("convergencia_multiagente", {})
@@ -256,8 +326,14 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
     )
 
     limitations_html = "".join(f"<li>{item}</li>" for item in t["s4_items"])
+    sections_json = json.dumps(sections_data, ensure_ascii=False, default=str).replace("</", "<\\/")
+    ui_strings_json = json.dumps({
+        "lang": lang,
+        "loading": t["explain_loading"],
+        "heading": t["explain_heading"],
+        "offline": t["explain_offline"],
+    }, ensure_ascii=False)
 
-    custody = case.custody
     return f"""<!doctype html>
 <html lang="{t['html_lang']}"><head><meta charset="utf-8">
 <title>{esc(t['doc_title'])} · {esc(case.case_id)}</title>
@@ -266,6 +342,20 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
  .lang-switch{{text-align:right;font-family:system-ui,sans-serif;font-size:.85rem;margin-bottom:.5rem;color:#4b5563}}
  .lang-switch a{{color:#2563eb;text-decoration:none}} .lang-switch a:hover{{text-decoration:underline}}
  h1{{border-bottom:3px solid #111;padding-bottom:.4rem;margin-top:.2rem}}
+ .sec-head{{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}}
+ .sec-head h2,.sec-head h3{{margin:.6rem 0 .35rem}}
+ .llm-btn{{font-family:system-ui,sans-serif;font-size:.78rem;font-weight:600;padding:.32rem .7rem;border-radius:6px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;cursor:pointer;white-space:nowrap}}
+ .llm-btn:hover{{background:#dbeafe}}
+ .llm-btn:disabled{{opacity:.55;cursor:wait}}
+ .llm-slot{{margin:.6rem 0 1rem}}
+ .llm-loading{{display:flex;align-items:center;gap:.65rem;font-family:system-ui,sans-serif;font-size:.85rem;background:#eff6ff;border:1px solid #93c5fd;color:#1e40af;padding:.65rem .9rem;border-radius:6px}}
+ .spin{{width:16px;height:16px;border:2.5px solid #bfdbfe;border-top-color:#2563eb;border-radius:50%;animation:spin .8s linear infinite;flex:0 0 auto}}
+ @keyframes spin{{to{{transform:rotate(360deg)}}}}
+ .llm-explain-box{{font-family:system-ui,sans-serif;font-size:.9rem;background:#f8fafc;border:1px solid #94a3b8;border-left:5px solid #2563eb;border-radius:6px;padding:.85rem 1.05rem;margin:.5rem 0}}
+ .llm-explain-head{{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#475569;margin-bottom:.4rem;padding-bottom:.35rem;border-bottom:1px solid #e2e8f0}}
+ .llm-explain-err{{font-family:system-ui,sans-serif;font-size:.85rem;background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:.65rem .9rem;border-radius:6px}}
+ .md p{{margin:.35rem 0}} .md ul,.md ol{{margin:.35rem 0 .45rem 1.3rem;padding:0}} .md li{{margin:.2rem 0}}
+ .md h4{{margin:.65rem 0 .25rem;color:#1e3a8a;font-size:.95rem}} .md code{{background:#e2e8f0;padding:.1rem .3rem;border-radius:4px;font-size:.83rem}}
  .finding{{background:#f9fafb;padding:1rem 1.2rem;margin:1.2rem 0;border-radius:6px}}
  .sev{{color:#fff;font-size:.7rem;padding:.15rem .5rem;border-radius:10px;vertical-align:middle}}
  table{{border-collapse:collapse;width:100%;margin:.5rem 0;font-size:.85rem}}
@@ -276,6 +366,7 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
  .badge{{display:inline-block;background:#111827;color:#fff;padding:.2rem .6rem;border-radius:4px;margin-right:.4rem}}
  .warn{{background:#fef3c7;border:1px solid #f59e0b;padding:.8rem 1rem;border-radius:6px;font-size:.9rem}}
  details{{margin:.5rem 0}} summary{{cursor:pointer;color:#2563eb}}
+ @media print{{.llm-btn,.lang-switch{{display:none}}}}
 </style></head><body>
 {lang_switch}
 <h1>{esc(t['h1'])}</h1>
@@ -283,7 +374,10 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
    <span class="badge">{esc(t['type'])}: {esc(case.dataset_kind)}</span>
    <span class="badge">{esc(t['generated'])}: {esc(custody.analyzed_at if custody else "")}</span></p>
 
-<h2>{esc(t['s1_title'])}</h2>
+<div class="sec-head">
+  <h2>{esc(t['s1_title'])}</h2>
+  <button type="button" class="llm-btn" data-explain="custody">{esc(t['explain_btn'])}</button>
+</div>
 <table><tbody>
 <tr><th>{esc(t['source'])}</th><td>{esc(custody.source_description if custody else "")}</td></tr>
 <tr><th>{esc(t['sha256'])}</th><td><code>{esc(custody.input_sha256 if custody else "")}</code></td></tr>
@@ -292,8 +386,12 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
 <tr><th>{esc(t['tool'])}</th><td>Forensis {esc(custody.tool_version if custody else "")} · Python {esc(custody.python_version if custody else "")}</td></tr>
 </tbody></table>
 <p>{esc(t['sha_note'])}</p>
+<div class="llm-slot" id="slot-custody"></div>
 
-<h2>{esc(t['s2_title'])}</h2>
+<div class="sec-head">
+  <h2>{esc(t['s2_title'])}</h2>
+  <button type="button" class="llm-btn" data-explain="summary">{esc(t['explain_btn'])}</button>
+</div>
 <p>{esc(summary_text)}</p>
 <table><tbody>
 <tr><th>{esc(t['findings'])}</th><td>{ce.get("n_findings", 0)}</td></tr>
@@ -303,14 +401,108 @@ def render_html(case: CaseFile, lang: str = "es") -> str:
 </tbody></table>
 {f'<div class="warn"><b>{esc(t["method_warning_label"])}</b> {esc(warning_text)}</div>'}
 {f'<h3>{esc(t["convergence"])}</h3><ul>{conv_html}</ul>' if conv_html else ""}
+<div class="llm-slot" id="slot-summary"></div>
 
-<h2>{esc(t['s3_title'])}</h2>
+<div class="sec-head">
+  <h2>{esc(t['s3_title'])}</h2>
+  <button type="button" class="llm-btn" data-explain="findings_overview">{esc(t['explain_btn'])}</button>
+</div>
+<div class="llm-slot" id="slot-findings_overview"></div>
 {''.join(findings_html) or f"<p>{esc(t['no_findings'])}</p>"}
 
-<h2>{esc(t['s4_title'])}</h2>
+<div class="sec-head">
+  <h2>{esc(t['s4_title'])}</h2>
+  <button type="button" class="llm-btn" data-explain="limitations">{esc(t['explain_btn'])}</button>
+</div>
 <ul>
 {limitations_html}
 </ul>
+<div class="llm-slot" id="slot-limitations"></div>
+
+<script id="forensis-sections" type="application/json">{sections_json}</script>
+<script>
+(function(){{
+  const UI = {ui_strings_json};
+  const SECTIONS = JSON.parse(document.getElementById("forensis-sections").textContent || "{{}}");
+  function esc(s){{return String(s??"").replace(/[&<>"]/g,c=>({{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c]))}}
+  function renderMd(raw){{
+    const text = String(raw ?? "").trim();
+    if (!text) return "";
+    const inline = (line) => esc(line)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\\*\\*([^*]+)\\*\\*/g, "<strong>$1</strong>")
+      .replace(/\\*([^*]+)\\*/g, "<em>$1</em>");
+    const lines = text.split(/\\r?\\n/);
+    let out = "", inUl = false, inOl = false;
+    const close = () => {{ if (inUl){{out+="</ul>";inUl=false}} if (inOl){{out+="</ol>";inOl=false}} }};
+    for (const line of lines){{
+      const tr = line.trim();
+      if (!tr){{ close(); continue; }}
+      const hm = tr.match(/^(#{{1,4}})\\s+(.*)$/);
+      if (hm){{ close(); out += "<h4>"+inline(hm[2])+"</h4>"; continue; }}
+      const um = tr.match(/^[-*•]\\s+(.*)$/);
+      if (um){{ if (inOl){{out+="</ol>";inOl=false}} if (!inUl){{out+="<ul>";inUl=true}} out+="<li>"+inline(um[1])+"</li>"; continue; }}
+      const om = tr.match(/^\\d+[.)]\\s+(.*)$/);
+      if (om){{ if (inUl){{out+="</ul>";inUl=false}} if (!inOl){{out+="<ol>";inOl=true}} out+="<li>"+inline(om[1])+"</li>"; continue; }}
+      close(); out += "<p>"+inline(tr)+"</p>";
+    }}
+    close();
+    return '<div class="md">'+out+'</div>';
+  }}
+  function savedLlm(){{
+    try {{ return JSON.parse(localStorage.getItem("forensis_llm_config") || "{{}}"); }}
+    catch(_) {{ return {{}}; }}
+  }}
+  document.querySelectorAll("button[data-explain]").forEach(btn => {{
+    btn.addEventListener("click", async () => {{
+      const key = btn.getAttribute("data-explain");
+      const sec = SECTIONS[key];
+      const slot = document.getElementById("slot-" + key);
+      if (!sec || !slot) return;
+      if (location.protocol === "file:"){{
+        slot.innerHTML = '<div class="llm-explain-err">' + esc(UI.offline) + '</div>';
+        return;
+      }}
+      btn.disabled = true;
+      let secs = 0;
+      const drawLoad = () => {{
+        slot.innerHTML = '<div class="llm-loading"><div class="spin"></div><span>' + esc(UI.loading) + ' (' + secs + 's)</span></div>';
+      }};
+      drawLoad();
+      const timer = setInterval(() => {{ secs += 1; drawLoad(); }}, 1000);
+      try {{
+        const r = await fetch("/api/llm/explain-section", {{
+          method: "POST",
+          headers: {{ "Content-Type": "application/json" }},
+          body: JSON.stringify({{
+            section_id: key,
+            section_title: sec.title,
+            section_payload: sec.payload,
+            lang: UI.lang,
+            llm: savedLlm(),
+          }}),
+        }});
+        if (!r.ok){{
+          const e = await r.json().catch(() => ({{ detail: r.statusText }}));
+          slot.innerHTML = '<div class="llm-explain-err">Error: ' + esc(e.detail || r.status) + '</div>';
+          return;
+        }}
+        const data = await r.json();
+        slot.innerHTML =
+          '<div class="llm-explain-box">' +
+            '<div class="llm-explain-head"><b>' + esc(UI.heading) + '</b><span>' + esc(data.provider) + ' · ' + esc(data.model) + '</span></div>' +
+            renderMd(data.explanation) +
+          '</div>';
+      }} catch(err) {{
+        slot.innerHTML = '<div class="llm-explain-err">Error: ' + esc(err) + '</div>';
+      }} finally {{
+        clearInterval(timer);
+        btn.disabled = false;
+      }}
+    }});
+  }});
+}})();
+</script>
 </body></html>"""
 
 

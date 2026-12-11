@@ -375,6 +375,16 @@ function renderMarkdown(raw){
   return `<div class="md">${html}</div>`;
 }
 
+function saveLlmConfig(){
+  try {
+    localStorage.setItem("forensis_llm_config", JSON.stringify({
+      provider: document.getElementById("llmProvider").value,
+      base_url: document.getElementById("llmBaseUrl").value.trim(),
+      model: document.getElementById("llmModel").value.trim(),
+    }));
+  } catch (_) {}
+}
+
 function getLlmConfig(){
   return {
     provider: document.getElementById("llmProvider").value,
@@ -653,6 +663,12 @@ async function initRegistry(){
     if (ld.provider) document.getElementById("llmProvider").value = ld.provider;
     if (ld.base_url) document.getElementById("llmBaseUrl").value = ld.base_url;
     if (ld.model) document.getElementById("llmModel").value = ld.model;
+    try {
+      const savedLlm = JSON.parse(localStorage.getItem("forensis_llm_config") || "{}");
+      if (savedLlm.provider) document.getElementById("llmProvider").value = savedLlm.provider;
+      if (savedLlm.base_url) document.getElementById("llmBaseUrl").value = savedLlm.base_url;
+      if (savedLlm.model) document.getElementById("llmModel").value = savedLlm.model;
+    } catch (_) {}
   } catch (_) {}
   applyLang(currentLang);
 }
@@ -662,7 +678,10 @@ document.getElementById("llmProvider").addEventListener("change", e => {
   const defs = (registry.llm_defaults && registry.llm_defaults.providers && registry.llm_defaults.providers[prov]) || {};
   if (defs.base_url) document.getElementById("llmBaseUrl").value = defs.base_url;
   if (defs.model) document.getElementById("llmModel").value = defs.model;
+  saveLlmConfig();
 });
+document.getElementById("llmBaseUrl").addEventListener("change", saveLlmConfig);
+document.getElementById("llmModel").addEventListener("change", saveLlmConfig);
 
 document.getElementById("llmEnableCheck").addEventListener("change", e => {
   agentEnabled["llm_forensic_analyst"] = e.target.checked;
@@ -689,6 +708,7 @@ document.getElementById("btnLlmTest").addEventListener("click", async () => {
     const res = await r.json();
     if (res.provider) document.getElementById("llmProvider").value = res.provider;
     if (res.model) document.getElementById("llmModel").value = res.model;
+    saveLlmConfig();
     st.textContent = I18N[currentLang].llmTestOk(res.reply || "OK", res.available_models || []);
     // Activa el agente cualitativo automáticamente al confirmar conexión
     agentEnabled["llm_forensic_analyst"] = true;

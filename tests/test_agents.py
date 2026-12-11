@@ -184,6 +184,35 @@ def test_web_api_agents_and_inspect():
         assert "timestamp" in ins["suggested_mapping"]
 
 
+def test_report_explain_buttons_and_endpoint():
+    from unittest.mock import patch
+    from fastapi.testclient import TestClient
+    from forensis.web.app import app
+
+    case = analyze(_bot_reviews_df(), source_description="test.csv", kind="reviews")
+    html_es = render_html(case, lang="es")
+    html_en = render_html(case, lang="en")
+    assert 'data-explain="custody"' in html_es
+    assert 'data-explain="summary"' in html_es
+    assert 'data-explain="finding_0"' in html_es
+    assert "Explicar con LLM" in html_es
+    assert "Explain with LLM" in html_en
+
+    client = TestClient(app)
+    with patch("forensis.llm.llm_chat", return_value="**Fisher's test** combines independent p-values."):
+        r = client.post("/api/llm/explain-section", json={
+            "section_id": "summary",
+            "section_title": "2. Executive Summary",
+            "section_payload": {"fisher_chi2": 42.1},
+            "lang": "en",
+            "llm": {"provider": "openai_compat", "base_url": "http://127.0.0.1:8080", "model": "local"},
+        })
+        assert r.status_code == 200
+        data = r.json()
+        assert data["lang"] == "en"
+        assert "Fisher" in data["explanation"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

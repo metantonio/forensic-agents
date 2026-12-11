@@ -415,3 +415,59 @@ def analyze_findings_llm(case: CaseFile, config: LLMConfig, max_prompt_chars: in
             }
         },
     )
+
+
+def explain_section_llm(
+    section_id: str,
+    section_title: str,
+    section_payload: dict[str, Any],
+    lang: str,
+    config: LLMConfig,
+) -> dict[str, Any]:
+    """Explica en detalle una sección o hallazgo del informe pericial y qué sugiere la matemática."""
+    is_en = str(lang).lower().startswith("en")
+    if is_en:
+        system_prompt = (
+            "You are a senior forensic data scientist and expert witness explaining a section of a "
+            "forensic report to an auditor or legal team. Respond ONLY in English using clear "
+            "Markdown (short headings, bold key metrics, bullet points). "
+            "Explain in detail: (1) what is happening in this section in plain language, "
+            "(2) what the mathematical/statistical metrics actually mean and suggest (e.g. p-values, "
+            "chi-squared, Fisher's combined test, KS test, Poisson, binomial, Benford, cosine "
+            "similarity, SHA-256), (3) important caveats and plausible benign explanations without "
+            "ever claiming mathematical proof of fraud, and (4) concrete next verification steps."
+        )
+    else:
+        system_prompt = (
+            "Eres un científico de datos forense y perito judicial explicando una sección de un "
+            "informe pericial a un auditor o equipo legal. Responde ÚNICAMENTE en español usando "
+            "Markdown claro (subtítulos cortos, métricas clave en negrita, listas con viñetas). "
+            "Explica en detalle: (1) qué está ocurriendo en esta sección en lenguaje claro, "
+            "(2) qué significan y qué sugieren realmente las métricas matemáticas/estadísticas "
+            "(p-valores, chi², prueba combinada de Fisher, KS, Poisson, binomial, Benford, "
+            "similitud coseno, SHA-256), (3) limitaciones importantes y posibles explicaciones "
+            "legítimas sin afirmar nunca una demostración matemática de fraude, y (4) pasos "
+            "concretos de verificación externa."
+        )
+
+    compact_payload = _compact_value(section_payload, max_items=10, max_str=300)
+    user_prompt = json.dumps({
+        "section_id": section_id,
+        "section_title": section_title,
+        "data": compact_payload,
+    }, ensure_ascii=False, default=str)[:7000]
+
+    raw = llm_chat(system_prompt, user_prompt, config, json_mode=False)
+    cleaned = _strip_think_tags(raw)
+    if not cleaned:
+        raise ValueError(
+            "The LLM returned an empty response." if is_en
+            else "El LLM devolvió una respuesta vacía."
+        )
+    return {
+        "section_id": section_id,
+        "explanation": cleaned,
+        "provider": config.provider,
+        "model": config.model,
+        "lang": "en" if is_en else "es",
+    }
