@@ -1,0 +1,946 @@
+user_id,business_id,timestamp,text,rating
+human_0,biz_0,2025-01-02T07:04:00,Recomendable. los productos son resistentes y bonitos.,4
+human_1,biz_1,2025-01-02T08:48:00,Cumple lo prometido. el precio es ajustado para la calidad.,5
+human_2,biz_2,2025-01-02T16:23:00,Buen servicio. la tienda está bien surtida.,4
+human_3,biz_3,2025-01-05T09:30:00,Recomendable. el trato fue cercano y profesional.,4
+human_4,biz_4,2025-01-09T09:30:00,Muy buena tienda. la entrega fue puntual.,4
+human_5,biz_5,2025-01-11T06:10:00,Buen servicio. cambiaron la talla sin problema.,1
+human_6,biz_6,2025-01-13T09:25:00,Cumple lo prometido. la talla es exacta según la guía.,4
+human_7,biz_7,2025-01-13T17:55:00,Genial. la talla es exacta según la guía.,4
+human_8,biz_8,2025-01-16T06:05:00,Muy buena tienda. el precio es ajustado para la calidad.,5
+human_9,biz_9,2025-01-16T12:54:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,4
+human_10,biz_10,2025-01-19T09:30:00,Todo correcto. la tienda está bien surtida.,4
+human_11,biz_11,2025-01-22T09:16:00,Cumple lo prometido. la calidad de los trajes es muy buena.,1
+human_12,biz_0,2025-01-24T10:18:00,Sorprendentemente bueno. hay variedad para todos los gustos.,3
+human_13,biz_1,2025-01-27T09:30:00,Sorprendentemente bueno. la entrega fue puntual.,5
+human_14,biz_2,2025-01-28T11:27:00,Sorprendentemente bueno. el trato fue cercano y profesional.,1
+human_15,biz_3,2025-01-31T07:35:00,Sorprendentemente bueno. la entrega fue puntual.,4
+human_16,biz_4,2025-02-02T09:30:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,5
+human_17,biz_5,2025-02-03T10:48:00,Todo correcto. la tienda está bien surtida.,5
+human_18,biz_6,2025-02-05T09:30:00,Excelente compra. el precio es ajustado para la calidad.,5
+human_19,biz_7,2025-02-08T08:48:00,Muy buena tienda. los productos son resistentes y bonitos.,5
+human_20,biz_8,2025-02-10T12:10:00,Recomendable. la entrega fue puntual.,4
+human_21,biz_9,2025-02-12T08:01:00,Muy buena tienda. el trato fue cercano y profesional.,5
+human_22,biz_10,2025-02-15T09:30:00,Buen servicio. los productos son resistentes y bonitos.,4
+human_23,biz_11,2025-02-17T08:14:00,Genial. la tienda está bien surtida.,4
+human_24,biz_0,2025-02-20T09:30:00,Cumple lo prometido. la tienda está bien surtida.,4
+human_25,biz_1,2025-02-21T11:24:00,Sorprendentemente bueno. los productos son resistentes y bonitos.,4
+human_26,biz_2,2025-02-24T09:50:00,Excelente compra. cambiaron la talla sin problema.,1
+human_27,biz_3,2025-02-27T09:30:00,Genial. cambiaron la talla sin problema.,5
+human_28,biz_4,2025-03-01T16:04:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_29,biz_5,2025-03-04T09:30:00,Recomendable. llegaron rápido y son tal cual la foto.,4
+human_30,biz_6,2025-03-08T09:30:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,5
+bot_alpha,biz_3,2025-03-10T02:00:54,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:02:55,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:05:28,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:06:46,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:08:26,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:09:06,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:10:31,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:13:08,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:14:11,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:17:09,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:18:36,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:19:29,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:21:44,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:22:44,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:25:03,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:27:38,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:29:11,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:30:54,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:33:14,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:34:28,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:36:56,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:38:04,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:40:46,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:42:52,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:45:25,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:47:53,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:49:06,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:49:50,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:50:59,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:53:27,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T02:54:12,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:55:46,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T02:56:29,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T02:58:52,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:01:33,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:04:27,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:06:09,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:08:19,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:09:27,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:10:24,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:12:26,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:13:39,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:16:27,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:17:07,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:19:04,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:20:35,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:23:23,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:24:16,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:26:56,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:27:49,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:29:40,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:31:07,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:31:57,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:33:22,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:34:26,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:37:19,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:38:47,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:41:29,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T03:43:34,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:45:48,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:46:44,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:49:30,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T03:51:36,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:53:56,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:54:59,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:57:18,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T03:59:34,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:00:29,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:01:15,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:02:30,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:04:01,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:04:51,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:06:30,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:08:08,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:09:00,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:10:40,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:12:15,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:13:21,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:14:56,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:16:19,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:17:33,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:19:19,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:20:55,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:23:04,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:24:27,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:26:09,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:28:52,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:29:45,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:32:16,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:34:02,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:35:09,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:36:32,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:38:41,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:41:22,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:44:20,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:46:34,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:47:31,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:50:06,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T04:52:24,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:55:14,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:56:29,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T04:58:39,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T04:59:20,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:01:09,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:02:09,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:03:57,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:04:54,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:07:52,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:10:40,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:11:54,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:13:49,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:15:00,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:16:11,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:18:51,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:19:46,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:21:53,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:24:50,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:26:16,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:27:47,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:29:38,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:32:11,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:34:43,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:37:13,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:39:10,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:40:02,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:41:14,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T05:43:15,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:45:47,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:48:25,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:49:58,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:51:33,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:52:57,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:55:30,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T05:56:59,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T05:59:34,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:00:44,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:03:12,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:06:03,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:07:30,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:09:13,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:11:05,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:12:25,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:13:15,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:16:12,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:18:28,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:20:37,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:22:09,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:23:27,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:25:50,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:28:22,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:30:18,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:32:30,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:33:35,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:35:03,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:36:41,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:37:26,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:38:44,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:40:49,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:42:37,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:44:09,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:45:12,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:45:56,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:47:41,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:48:34,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:51:31,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:52:31,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:54:28,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T06:55:59,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T06:58:54,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T06:59:37,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T07:01:02,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T07:01:53,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T07:04:11,"Todo perfecto, envío rápido y producto conforme.",5
+bot_alpha,biz_3,2025-03-10T07:05:26,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T07:08:06,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T07:10:53,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T07:12:05,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T07:13:26,"Gran calidad y servicio impecable, repetiré sin duda.",5
+bot_alpha,biz_3,2025-03-10T07:14:55,"Excelente experiencia, 100% recomendable para todos.",5
+bot_alpha,biz_3,2025-03-10T07:16:33,"Excelente experiencia, 100% recomendable para todos.",5
+human_31,biz_7,2025-03-12T09:30:00,Todo correcto. la calidad de los trajes es muy buena.,4
+human_32,biz_8,2025-03-14T09:30:00,Cumple lo prometido. la calidad de los trajes es muy buena.,4
+human_33,biz_9,2025-03-16T13:22:00,Muy buena tienda. el precio es ajustado para la calidad.,4
+human_34,biz_10,2025-03-18T09:30:00,Todo correcto. la talla es exacta según la guía.,5
+human_35,biz_11,2025-03-18T11:11:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_36,biz_0,2025-03-18T14:11:00,Genial. el precio es ajustado para la calidad.,5
+human_37,biz_1,2025-03-19T09:30:00,Buen servicio. el precio es ajustado para la calidad.,4
+human_38,biz_2,2025-03-23T09:30:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_39,biz_3,2025-03-27T09:30:00,Muy buena tienda. cambiaron la talla sin problema.,5
+human_40,biz_4,2025-03-28T08:36:00,Cumple lo prometido. el precio es ajustado para la calidad.,4
+human_41,biz_5,2025-03-30T09:30:00,Genial. el precio es ajustado para la calidad.,5
+human_42,biz_6,2025-03-31T11:53:00,Recomendable. los productos son resistentes y bonitos.,5
+human_43,biz_7,2025-04-04T09:30:00,Excelente compra. la entrega fue puntual.,4
+human_44,biz_8,2025-04-05T18:36:00,Genial. la tienda está bien surtida.,5
+human_45,biz_9,2025-04-08T09:30:00,Recomendable. la tienda está bien surtida.,5
+human_46,biz_10,2025-04-10T19:16:00,Todo correcto. el trato fue cercano y profesional.,4
+human_47,biz_11,2025-04-11T13:54:00,Genial. la entrega fue puntual.,5
+human_48,biz_0,2025-04-13T09:30:00,Recomendable. cambiaron la talla sin problema.,5
+human_49,biz_1,2025-04-13T10:44:00,Muy buena tienda. cambiaron la talla sin problema.,5
+human_50,biz_2,2025-04-15T09:34:00,Cumple lo prometido. la calidad de los trajes es muy buena.,4
+human_51,biz_3,2025-04-15T13:04:00,Muy buena tienda. la calidad de los trajes es muy buena.,4
+human_52,biz_4,2025-04-17T16:31:00,Sorprendentemente bueno. la tienda está bien surtida.,4
+human_53,biz_5,2025-04-18T14:39:00,Muy buena tienda. la entrega fue puntual.,4
+human_54,biz_6,2025-04-21T09:30:00,Cumple lo prometido. hay variedad para todos los gustos.,5
+human_55,biz_7,2025-04-23T09:33:00,Recomendable. la tienda está bien surtida.,5
+human_56,biz_8,2025-04-24T08:54:00,Recomendable. la entrega fue puntual.,4
+human_57,biz_9,2025-04-26T09:30:00,Recomendable. llegaron rápido y son tal cual la foto.,5
+human_58,biz_10,2025-04-28T09:30:00,Excelente compra. llegaron rápido y son tal cual la foto.,3
+human_59,biz_11,2025-04-30T06:33:00,Muy buena tienda. la talla es exacta según la guía.,4
+human_60,biz_0,2025-05-02T09:30:00,"Todo correcto, la tienda está bien surtida; volveré.",5
+human_61,biz_1,2025-05-04T09:30:00,"Recomendable, los productos son resistentes y bonitos; repetiré.",5
+human_62,biz_2,2025-05-04T15:53:00,"Sorprendentemente bueno, hay variedad para todos los gustos; no defrauda.",5
+human_63,biz_3,2025-05-05T18:34:00,"Sorprendentemente bueno, llegaron rápido y son tal cual la foto; buena elección.",4
+human_64,biz_4,2025-05-07T19:24:00,"Buen servicio, hay variedad para todos los gustos; sin quejas.",4
+human_65,biz_5,2025-05-09T15:38:00,"Muy buena tienda, llegaron rápido y son tal cual la foto; lo recomiendo.",4
+human_66,biz_6,2025-05-11T08:31:00,"Buen servicio, el trato fue cercano y profesional; buena elección.",4
+human_67,biz_7,2025-05-11T14:56:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; repetiré.",4
+human_68,biz_8,2025-05-13T09:30:00,"Genial, el trato fue cercano y profesional; buena elección.",4
+human_69,biz_9,2025-05-15T09:44:00,"Sorprendentemente bueno, llegaron rápido y son tal cual la foto; repetiré.",4
+human_70,biz_10,2025-05-18T09:30:00,"Muy buena tienda, hay variedad para todos los gustos; lo recomiendo.",4
+human_71,biz_11,2025-05-20T09:30:00,"Muy buena tienda, hay variedad para todos los gustos; volveré.",4
+human_72,biz_0,2025-05-22T09:30:00,"Genial, hay variedad para todos los gustos; lo recomiendo.",5
+human_73,biz_1,2025-05-23T06:26:00,"Recomendable, llegaron rápido y son tal cual la foto; buena experiencia.",5
+human_74,biz_2,2025-05-25T09:30:00,"Todo correcto, el trato fue cercano y profesional; buena elección.",1
+human_75,biz_3,2025-05-28T09:30:00,"Recomendable, el trato fue cercano y profesional; sin quejas.",4
+human_76,biz_4,2025-05-30T08:20:00,"Cumple lo prometido, los productos son resistentes y bonitos; lo recomiendo.",1
+cuenta_ana1,biz_0,2025-06-03T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_77,biz_5,2025-06-03T09:30:00,"Recomendable, los productos son resistentes y bonitos; repetiré.",5
+human_78,biz_6,2025-06-03T10:46:00,"Todo correcto, llegaron rápido y son tal cual la foto; lo recomiendo.",4
+human_79,biz_7,2025-06-06T09:30:00,"Recomendable, llegaron rápido y son tal cual la foto; buena experiencia.",5
+cuenta_ana1,biz_1,2025-06-07T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+cuenta_ana1,biz_2,2025-06-09T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_80,biz_8,2025-06-09T07:27:00,"Excelente compra, hay variedad para todos los gustos; buena elección.",5
+human_81,biz_9,2025-06-10T09:30:00,"Recomendable, cambiaron la talla sin problema; buena elección.",4
+human_82,biz_10,2025-06-10T15:27:00,"Genial, la entrega fue puntual; repetiré.",3
+human_83,biz_11,2025-06-13T09:30:00,"Buen servicio, la entrega fue puntual; repetiré.",4
+cuenta_ana1,biz_3,2025-06-14T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_84,biz_0,2025-06-15T09:30:00,"Genial, llegaron rápido y son tal cual la foto; repetiré.",4
+human_85,biz_1,2025-06-17T13:45:00,"Recomendable, el trato fue cercano y profesional; volveré.",5
+cuenta_ana1,biz_0,2025-06-18T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+cuenta_ana1,biz_1,2025-06-21T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_86,biz_2,2025-06-21T09:30:00,"Cumple lo prometido, la talla es exacta según la guía; sin quejas.",4
+human_87,biz_3,2025-06-22T14:50:00,"Sorprendentemente bueno, la tienda está bien surtida; volveré.",5
+human_88,biz_4,2025-06-22T16:12:00,"Sorprendentemente bueno, llegaron rápido y son tal cual la foto; no defrauda.",5
+cuenta_ana1,biz_2,2025-06-23T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_89,biz_5,2025-06-23T06:29:00,"Muy buena tienda, hay variedad para todos los gustos; volveré.",5
+human_90,biz_6,2025-06-23T09:30:00,"Buen servicio, la calidad de los trajes es muy buena; sin quejas.",4
+human_91,biz_7,2025-06-25T09:30:00,"Excelente compra, cambiaron la talla sin problema; buena elección.",5
+human_92,biz_8,2025-06-27T10:07:00,"Cumple lo prometido, la calidad de los trajes es muy buena; volveré.",4
+cuenta_ana1,biz_3,2025-06-28T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+cuenta_ana1,biz_0,2025-06-30T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_93,biz_9,2025-06-30T09:30:00,"Excelente compra, la calidad de los trajes es muy buena; buena elección.",1
+human_94,biz_10,2025-07-01T12:58:00,"Buen servicio, la talla es exacta según la guía; sin quejas.",4
+human_95,biz_11,2025-07-02T18:54:00,"Todo correcto, el trato fue cercano y profesional; muy conforme.",4
+cuenta_ana1,biz_1,2025-07-04T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_96,biz_0,2025-07-05T13:28:00,"Muy buena tienda, la talla es exacta según la guía; muy conforme.",4
+cuenta_ana1,biz_2,2025-07-06T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_97,biz_1,2025-07-06T12:40:00,"Cumple lo prometido, el trato fue cercano y profesional; repetiré.",3
+human_98,biz_2,2025-07-08T14:03:00,"Sorprendentemente bueno, el precio es ajustado para la calidad; sin quejas.",4
+cuenta_ana1,biz_3,2025-07-09T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_99,biz_3,2025-07-10T09:30:00,"Recomendable, la calidad de los trajes es muy buena; volveré.",4
+human_100,biz_4,2025-07-12T19:37:00,"Excelente compra, los productos son resistentes y bonitos; lo recomiendo.",5
+cuenta_ana1,biz_0,2025-07-14T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_101,biz_5,2025-07-14T06:32:00,"Genial, la entrega fue puntual; volveré.",4
+human_102,biz_6,2025-07-15T09:28:00,"Todo correcto, los productos son resistentes y bonitos; no defrauda.",5
+cuenta_ana1,biz_1,2025-07-17T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+cuenta_ana1,biz_2,2025-07-19T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_103,biz_7,2025-07-19T09:30:00,"Recomendable, la entrega fue puntual; lo recomiendo.",5
+human_104,biz_8,2025-07-20T07:38:00,"Cumple lo prometido, el precio es ajustado para la calidad; no defrauda.",4
+human_105,biz_9,2025-07-21T18:03:00,"Excelente compra, la talla es exacta según la guía; lo recomiendo.",3
+cuenta_ana1,biz_3,2025-07-24T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_106,biz_10,2025-07-24T13:46:00,"Muy buena tienda, la calidad de los trajes es muy buena; muy conforme.",5
+human_107,biz_11,2025-07-27T06:26:00,"Buen servicio, el precio es ajustado para la calidad; volveré.",5
+cuenta_ana1,biz_0,2025-07-29T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_108,biz_0,2025-07-30T09:30:00,"Genial, la calidad de los trajes es muy buena; buena elección.",1
+cuenta_ana1,biz_1,2025-08-01T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_109,biz_1,2025-08-01T09:30:00,"Buen servicio, la talla es exacta según la guía; volveré.",4
+human_110,biz_2,2025-08-04T09:30:00,"Excelente compra, la entrega fue puntual; no defrauda.",5
+cuenta_ana1,biz_2,2025-08-06T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_111,biz_3,2025-08-06T09:30:00,"Todo correcto, el precio es ajustado para la calidad; sin quejas.",4
+human_112,biz_4,2025-08-08T09:30:00,"Cumple lo prometido, la talla es exacta según la guía; lo recomiendo.",5
+human_113,biz_5,2025-08-10T13:07:00,"Cumple lo prometido, el precio es ajustado para la calidad; repetiré.",5
+cuenta_ana1,biz_3,2025-08-11T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_114,biz_6,2025-08-12T11:18:00,"Todo correcto, la calidad de los trajes es muy buena; volveré.",5
+human_115,biz_7,2025-08-12T12:34:00,"Buen servicio, cambiaron la talla sin problema; repetiré.",5
+cuenta_ana1,biz_0,2025-08-14T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+cuenta_ana1,biz_1,2025-08-16T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_116,biz_8,2025-08-16T09:30:00,"Genial, la tienda está bien surtida; no defrauda.",4
+cuenta_ana1,biz_2,2025-08-18T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_117,biz_9,2025-08-18T12:08:00,"Recomendable, los productos son resistentes y bonitos; repetiré.",1
+human_118,biz_10,2025-08-19T08:27:00,"Buen servicio, la calidad de los trajes es muy buena; volveré.",4
+human_119,biz_11,2025-08-20T16:51:00,"Recomendable, la entrega fue puntual; muy conforme.",1
+cuenta_ana1,biz_3,2025-08-22T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_120,biz_0,2025-08-23T12:28:00,"Todo correcto, la calidad de los trajes es muy buena; buena experiencia.",5
+human_121,biz_1,2025-08-24T12:07:00,"Buen servicio, el precio es ajustado para la calidad; buena experiencia.",4
+cuenta_ana1,biz_0,2025-08-25T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_122,biz_2,2025-08-27T09:30:00,"Sorprendentemente bueno, la talla es exacta según la guía; muy conforme.",4
+cuenta_ana2,biz_0,2025-08-28T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_123,biz_3,2025-08-30T09:30:00,"Excelente compra, el trato fue cercano y profesional; lo recomiendo.",5
+cuenta_ana2,biz_1,2025-09-01T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_124,biz_4,2025-09-02T07:44:00,Genial. hay variedad para todos los gustos.,3
+human_125,biz_5,2025-09-03T09:30:00,Recomendable. hay variedad para todos los gustos.,5
+human_126,biz_6,2025-09-05T19:24:00,Recomendable. la tienda está bien surtida.,4
+cuenta_ana2,biz_2,2025-09-06T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_127,biz_7,2025-09-06T11:49:00,Sorprendentemente bueno. cambiaron la talla sin problema.,1
+human_128,biz_8,2025-09-07T14:04:00,Recomendable. llegaron rápido y son tal cual la foto.,5
+human_129,biz_9,2025-09-09T12:52:00,Todo correcto. llegaron rápido y son tal cual la foto.,5
+human_130,biz_10,2025-09-10T09:30:00,Sorprendentemente bueno. hay variedad para todos los gustos.,5
+cuenta_ana2,biz_3,2025-09-11T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_131,biz_11,2025-09-12T19:59:00,Buen servicio. los productos son resistentes y bonitos.,3
+cuenta_ana2,biz_0,2025-09-14T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_132,biz_0,2025-09-15T16:08:00,Todo correcto. hay variedad para todos los gustos.,5
+human_133,biz_1,2025-09-17T11:22:00,Todo correcto. el trato fue cercano y profesional.,4
+cuenta_ana2,biz_1,2025-09-19T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_134,biz_2,2025-09-20T09:30:00,Buen servicio. llegaron rápido y son tal cual la foto.,4
+human_135,biz_3,2025-09-20T12:59:00,Buen servicio. hay variedad para todos los gustos.,4
+cuenta_ana2,biz_2,2025-09-22T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_136,biz_4,2025-09-22T06:59:00,Sorprendentemente bueno. la entrega fue puntual.,5
+human_137,biz_5,2025-09-23T09:30:00,Todo correcto. la entrega fue puntual.,4
+cuenta_ana2,biz_3,2025-09-25T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_138,biz_6,2025-09-27T09:30:00,Cumple lo prometido. la entrega fue puntual.,3
+cuenta_ana2,biz_0,2025-09-30T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_139,biz_7,2025-10-01T09:30:00,Todo correcto. hay variedad para todos los gustos.,4
+human_140,biz_8,2025-10-03T08:23:00,Cumple lo prometido. el precio es ajustado para la calidad.,1
+cuenta_ana2,biz_1,2025-10-05T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_141,biz_9,2025-10-05T19:04:00,Excelente compra. la calidad de los trajes es muy buena.,5
+human_142,biz_10,2025-10-06T18:36:00,Muy buena tienda. hay variedad para todos los gustos.,5
+cuenta_ana2,biz_2,2025-10-09T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_143,biz_11,2025-10-09T18:23:00,Muy buena tienda. la entrega fue puntual.,5
+human_144,biz_0,2025-10-09T19:47:00,Recomendable. la calidad de los trajes es muy buena.,5
+cuenta_ana2,biz_3,2025-10-13T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_145,biz_1,2025-10-13T09:30:00,Cumple lo prometido. hay variedad para todos los gustos.,4
+human_146,biz_2,2025-10-15T09:30:00,Sorprendentemente bueno. hay variedad para todos los gustos.,5
+human_147,biz_3,2025-10-17T07:47:00,Excelente compra. cambiaron la talla sin problema.,1
+cuenta_ana2,biz_0,2025-10-18T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_148,biz_4,2025-10-19T09:30:00,Buen servicio. la entrega fue puntual.,5
+cuenta_ana2,biz_1,2025-10-21T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_149,biz_5,2025-10-22T09:30:00,Todo correcto. cambiaron la talla sin problema.,5
+human_150,biz_6,2025-10-22T17:57:00,Excelente compra. los productos son resistentes y bonitos.,4
+cuenta_ana2,biz_2,2025-10-23T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_151,biz_7,2025-10-23T10:38:00,Genial. llegaron rápido y son tal cual la foto.,3
+cuenta_ana2,biz_3,2025-10-25T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_152,biz_8,2025-10-26T06:45:00,Cumple lo prometido. cambiaron la talla sin problema.,5
+cuenta_ana2,biz_0,2025-10-27T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_153,biz_9,2025-10-27T13:46:00,Buen servicio. la talla es exacta según la guía.,5
+human_154,biz_10,2025-10-28T17:59:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,5
+cuenta_ana2,biz_1,2025-10-29T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_155,biz_11,2025-10-30T18:27:00,Muy buena tienda. la entrega fue puntual.,4
+human_156,biz_0,2025-10-31T12:17:00,Cumple lo prometido. la entrega fue puntual.,4
+human_157,biz_1,2025-10-31T15:05:00,Genial. la calidad de los trajes es muy buena.,5
+human_158,biz_2,2025-11-01T09:13:00,Recomendable. la talla es exacta según la guía.,4
+cuenta_ana2,biz_2,2025-11-03T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_159,biz_3,2025-11-03T09:30:00,Recomendable. el trato fue cercano y profesional.,4
+cuenta_ana2,biz_3,2025-11-05T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_160,biz_4,2025-11-06T06:00:00,Sorprendentemente bueno. el trato fue cercano y profesional.,5
+human_161,biz_5,2025-11-09T09:30:00,Muy buena tienda. la tienda está bien surtida.,3
+cuenta_ana2,biz_0,2025-11-10T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_162,biz_6,2025-11-11T06:18:00,Genial. el trato fue cercano y profesional.,3
+cuenta_ana2,biz_1,2025-11-12T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_163,biz_7,2025-11-12T08:17:00,Buen servicio. la talla es exacta según la guía.,5
+cuenta_ana2,biz_2,2025-11-14T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_164,biz_8,2025-11-14T16:21:00,Recomendable. la tienda está bien surtida.,4
+human_165,biz_9,2025-11-17T09:30:00,Recomendable. la entrega fue puntual.,4
+cuenta_ana2,biz_3,2025-11-19T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_166,biz_10,2025-11-20T06:41:00,Excelente compra. los productos son resistentes y bonitos.,4
+human_167,biz_11,2025-11-21T09:30:00,Buen servicio. la talla es exacta según la guía.,4
+human_168,biz_0,2025-11-21T14:32:00,Excelente compra. llegaron rápido y son tal cual la foto.,5
+human_169,biz_1,2025-11-22T17:25:00,Buen servicio. la talla es exacta según la guía.,3
+cuenta_ana2,biz_0,2025-11-23T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+cuenta_ana3,biz_0,2025-11-25T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_170,biz_2,2025-11-25T09:30:00,Genial. cambiaron la talla sin problema.,3
+human_171,biz_3,2025-11-27T06:12:00,Excelente compra. la entrega fue puntual.,4
+cuenta_ana3,biz_1,2025-11-28T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+cuenta_ana3,biz_2,2025-12-01T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_172,biz_4,2025-12-01T09:30:00,Recomendable. llegaron rápido y son tal cual la foto.,4
+winter_0,biz_7,2025-12-01T11:00:00,"Muy buena tienda, compré un traje de baño y el la calidad de los trajes es muy buena; muy conforme.",5
+winter_1,biz_7,2025-12-01T16:00:00,"Sorprendentemente bueno, compré un traje de baño y el la talla es exacta según la guía; volveré.",5
+winter_2,biz_7,2025-12-02T14:00:00,"Todo correcto, compré un traje de baño y el los productos son resistentes y bonitos; muy conforme.",5
+winter_3,biz_7,2025-12-03T08:00:00,"Buen servicio, compré un traje de baño y el la talla es exacta según la guía; no defrauda.",5
+human_173,biz_5,2025-12-03T09:30:00,Todo correcto. la entrega fue puntual.,1
+winter_4,biz_7,2025-12-04T04:00:00,"Muy buena tienda, compré un traje de baño y el la talla es exacta según la guía; sin quejas.",5
+winter_5,biz_7,2025-12-04T21:00:00,"Recomendable, compré un traje de baño y el los productos son resistentes y bonitos; lo recomiendo.",5
+cuenta_ana3,biz_3,2025-12-05T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_6,biz_7,2025-12-05T01:00:00,"Muy buena tienda, compré un traje de baño y el la talla es exacta según la guía; no defrauda.",5
+winter_7,biz_7,2025-12-05T06:00:00,"Todo correcto, compré un traje de baño y el la calidad de los trajes es muy buena; sin quejas.",5
+human_174,biz_6,2025-12-05T11:55:00,Buen servicio. la entrega fue puntual.,5
+winter_8,biz_7,2025-12-06T09:00:00,"Recomendable, compré un traje de baño y el llegaron rápido y son tal cual la foto; sin quejas.",5
+winter_9,biz_7,2025-12-07T11:00:00,"Sorprendentemente bueno, compré un traje de baño y el cambiaron la talla sin problema; volveré.",5
+human_175,biz_7,2025-12-07T12:18:00,Recomendable. la entrega fue puntual.,4
+winter_10,biz_7,2025-12-07T17:00:00,"Excelente compra, compré un traje de baño y el la entrega fue puntual; buena elección.",5
+cuenta_ana3,biz_0,2025-12-08T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_11,biz_7,2025-12-08T06:00:00,"Buen servicio, compré un traje de baño y el hay variedad para todos los gustos; no defrauda.",5
+winter_12,biz_7,2025-12-09T02:00:00,"Excelente compra, compré un traje de baño y el los productos son resistentes y bonitos; muy conforme.",5
+winter_13,biz_7,2025-12-10T02:00:00,"Recomendable, compré un traje de baño y el hay variedad para todos los gustos; muy conforme.",5
+human_176,biz_8,2025-12-10T09:30:00,Sorprendentemente bueno. el trato fue cercano y profesional.,5
+winter_14,biz_7,2025-12-10T21:00:00,"Excelente compra, compré un traje de baño y el cambiaron la talla sin problema; sin quejas.",5
+cuenta_ana3,biz_1,2025-12-11T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_177,biz_9,2025-12-11T09:30:00,Buen servicio. el trato fue cercano y profesional.,3
+winter_15,biz_7,2025-12-11T10:00:00,"Cumple lo prometido, compré un traje de baño y el cambiaron la talla sin problema; no defrauda.",5
+winter_16,biz_7,2025-12-12T08:00:00,"Buen servicio, compré un traje de baño y el el precio es ajustado para la calidad; volveré.",5
+human_178,biz_10,2025-12-13T11:57:00,Genial. los productos son resistentes y bonitos.,5
+winter_17,biz_7,2025-12-13T12:00:00,"Todo correcto, compré un traje de baño y el el precio es ajustado para la calidad; muy conforme.",5
+cuenta_ana3,biz_2,2025-12-14T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+winter_18,biz_7,2025-12-14T08:00:00,"Muy buena tienda, compré un traje de baño y el la talla es exacta según la guía; volveré.",5
+winter_19,biz_7,2025-12-15T03:00:00,"Genial, compré un traje de baño y el llegaron rápido y son tal cual la foto; buena experiencia.",5
+winter_20,biz_7,2025-12-15T16:00:00,"Buen servicio, compré un traje de baño y el el precio es ajustado para la calidad; buena experiencia.",5
+human_179,biz_11,2025-12-16T09:30:00,Buen servicio. hay variedad para todos los gustos.,4
+winter_21,biz_7,2025-12-16T10:00:00,"Recomendable, compré un traje de baño y el cambiaron la talla sin problema; volveré.",5
+winter_22,biz_7,2025-12-16T21:00:00,"Cumple lo prometido, compré un traje de baño y el la tienda está bien surtida; lo recomiendo.",5
+human_180,biz_0,2025-12-17T08:50:00,Excelente compra. la tienda está bien surtida.,4
+cuenta_ana3,biz_3,2025-12-18T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_23,biz_7,2025-12-18T02:00:00,"Cumple lo prometido, compré un traje de baño y el el precio es ajustado para la calidad; buena experiencia.",5
+winter_24,biz_7,2025-12-18T10:00:00,"Cumple lo prometido, compré un traje de baño y el llegaron rápido y son tal cual la foto; lo recomiendo.",5
+human_181,biz_1,2025-12-18T11:14:00,Todo correcto. el trato fue cercano y profesional.,5
+winter_25,biz_7,2025-12-18T23:00:00,"Genial, compré un traje de baño y el el trato fue cercano y profesional; buena experiencia.",5
+winter_26,biz_7,2025-12-20T03:00:00,"Cumple lo prometido, compré un traje de baño y el la entrega fue puntual; buena elección.",5
+winter_27,biz_7,2025-12-21T03:00:00,"Genial, compré un traje de baño y el el trato fue cercano y profesional; sin quejas.",5
+human_182,biz_2,2025-12-21T09:30:00,Genial. cambiaron la talla sin problema.,4
+winter_28,biz_7,2025-12-22T03:00:00,"Sorprendentemente bueno, compré un traje de baño y el los productos son resistentes y bonitos; repetiré.",5
+cuenta_ana3,biz_0,2025-12-23T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_29,biz_7,2025-12-23T04:00:00,"Cumple lo prometido, compré un traje de baño y el la calidad de los trajes es muy buena; volveré.",5
+human_183,biz_3,2025-12-23T09:30:00,Recomendable. la tienda está bien surtida.,5
+winter_30,biz_7,2025-12-23T19:00:00,"Recomendable, compré un traje de baño y el cambiaron la talla sin problema; lo recomiendo.",5
+winter_31,biz_7,2025-12-24T10:00:00,"Cumple lo prometido, compré un traje de baño y el la talla es exacta según la guía; volveré.",5
+winter_32,biz_7,2025-12-24T16:00:00,"Muy buena tienda, compré un traje de baño y el la entrega fue puntual; buena elección.",5
+winter_33,biz_7,2025-12-25T01:00:00,"Cumple lo prometido, compré un traje de baño y el hay variedad para todos los gustos; buena elección.",5
+winter_34,biz_7,2025-12-25T20:00:00,"Excelente compra, compré un traje de baño y el el trato fue cercano y profesional; lo recomiendo.",5
+winter_35,biz_7,2025-12-26T09:00:00,"Excelente compra, compré un traje de baño y el cambiaron la talla sin problema; volveré.",5
+human_184,biz_4,2025-12-26T09:30:00,Sorprendentemente bueno. el trato fue cercano y profesional.,4
+winter_36,biz_7,2025-12-26T18:00:00,"Buen servicio, compré un traje de baño y el la talla es exacta según la guía; lo recomiendo.",5
+cuenta_ana3,biz_1,2025-12-27T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_37,biz_7,2025-12-27T18:00:00,"Excelente compra, compré un traje de baño y el la calidad de los trajes es muy buena; buena experiencia.",5
+winter_38,biz_7,2025-12-28T12:00:00,"Sorprendentemente bueno, compré un traje de baño y el los productos son resistentes y bonitos; no defrauda.",5
+winter_39,biz_7,2025-12-28T16:00:00,"Recomendable, compré un traje de baño y el la calidad de los trajes es muy buena; muy conforme.",5
+human_185,biz_5,2025-12-28T16:29:00,Excelente compra. los productos son resistentes y bonitos.,5
+human_186,biz_6,2025-12-29T09:30:00,Muy buena tienda. cambiaron la talla sin problema.,1
+winter_40,biz_7,2025-12-29T10:00:00,"Genial, compré un traje de baño y el llegaron rápido y son tal cual la foto; lo recomiendo.",5
+winter_41,biz_7,2025-12-30T03:00:00,"Muy buena tienda, compré un traje de baño y el la calidad de los trajes es muy buena; sin quejas.",5
+winter_42,biz_7,2025-12-30T23:00:00,"Todo correcto, compré un traje de baño y el el trato fue cercano y profesional; muy conforme.",5
+cuenta_ana3,biz_2,2025-12-31T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_187,biz_7,2025-12-31T19:06:00,Excelente compra. los productos son resistentes y bonitos.,1
+winter_43,biz_7,2025-12-31T20:00:00,"Sorprendentemente bueno, compré un traje de baño y el cambiaron la talla sin problema; repetiré.",5
+human_188,biz_8,2026-01-01T19:27:00,Buen servicio. la calidad de los trajes es muy buena.,5
+winter_44,biz_7,2026-01-02T00:00:00,"Buen servicio, compré un traje de baño y el cambiaron la talla sin problema; repetiré.",5
+winter_45,biz_7,2026-01-03T02:00:00,"Genial, compré un traje de baño y el el precio es ajustado para la calidad; no defrauda.",5
+winter_46,biz_7,2026-01-04T01:00:00,"Excelente compra, compré un traje de baño y el la talla es exacta según la guía; muy conforme.",5
+winter_47,biz_7,2026-01-04T06:00:00,"Excelente compra, compré un traje de baño y el llegaron rápido y son tal cual la foto; repetiré.",5
+human_189,biz_9,2026-01-04T09:30:00,Sorprendentemente bueno. el trato fue cercano y profesional.,4
+cuenta_ana3,biz_3,2026-01-05T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_48,biz_7,2026-01-05T04:00:00,"Cumple lo prometido, compré un traje de baño y el el trato fue cercano y profesional; no defrauda.",5
+winter_49,biz_7,2026-01-05T13:00:00,"Excelente compra, compré un traje de baño y el hay variedad para todos los gustos; lo recomiendo.",5
+human_190,biz_10,2026-01-06T08:48:00,Muy buena tienda. la entrega fue puntual.,4
+winter_50,biz_7,2026-01-06T15:00:00,"Genial, compré un traje de baño y el llegaron rápido y son tal cual la foto; lo recomiendo.",5
+winter_51,biz_7,2026-01-07T13:00:00,"Muy buena tienda, compré un traje de baño y el hay variedad para todos los gustos; no defrauda.",5
+winter_52,biz_7,2026-01-07T19:00:00,"Sorprendentemente bueno, compré un traje de baño y el cambiaron la talla sin problema; sin quejas.",5
+winter_53,biz_7,2026-01-08T06:00:00,"Todo correcto, compré un traje de baño y el la entrega fue puntual; sin quejas.",5
+winter_54,biz_7,2026-01-09T02:00:00,"Sorprendentemente bueno, compré un traje de baño y el la talla es exacta según la guía; repetiré.",5
+cuenta_ana3,biz_0,2026-01-10T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_55,biz_7,2026-01-10T03:00:00,"Recomendable, compré un traje de baño y el la tienda está bien surtida; sin quejas.",5
+human_191,biz_11,2026-01-10T09:30:00,Todo correcto. hay variedad para todos los gustos.,5
+winter_56,biz_7,2026-01-11T08:00:00,"Cumple lo prometido, compré un traje de baño y el la calidad de los trajes es muy buena; buena experiencia.",5
+winter_57,biz_7,2026-01-11T18:00:00,"Todo correcto, compré un traje de baño y el llegaron rápido y son tal cual la foto; no defrauda.",5
+winter_58,biz_7,2026-01-12T12:00:00,"Buen servicio, compré un traje de baño y el cambiaron la talla sin problema; buena elección.",5
+winter_59,biz_7,2026-01-12T16:00:00,"Genial, compré un traje de baño y el la tienda está bien surtida; no defrauda.",5
+cuenta_ana3,biz_1,2026-01-13T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_60,biz_7,2026-01-13T11:00:00,"Cumple lo prometido, compré un traje de baño y el la entrega fue puntual; muy conforme.",5
+winter_61,biz_7,2026-01-13T17:00:00,"Excelente compra, compré un traje de baño y el el precio es ajustado para la calidad; repetiré.",5
+winter_62,biz_7,2026-01-14T01:00:00,"Recomendable, compré un traje de baño y el el precio es ajustado para la calidad; buena experiencia.",5
+winter_63,biz_7,2026-01-14T05:00:00,"Excelente compra, compré un traje de baño y el la tienda está bien surtida; lo recomiendo.",5
+human_192,biz_0,2026-01-14T09:30:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,5
+winter_64,biz_7,2026-01-14T13:00:00,"Buen servicio, compré un traje de baño y el llegaron rápido y son tal cual la foto; buena elección.",5
+winter_65,biz_7,2026-01-15T03:00:00,"Excelente compra, compré un traje de baño y el cambiaron la talla sin problema; repetiré.",5
+winter_66,biz_7,2026-01-16T02:00:00,"Buen servicio, compré un traje de baño y el el trato fue cercano y profesional; no defrauda.",5
+winter_67,biz_7,2026-01-16T20:00:00,"Cumple lo prometido, compré un traje de baño y el hay variedad para todos los gustos; repetiré.",5
+cuenta_ana3,biz_2,2026-01-17T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_193,biz_1,2026-01-17T09:30:00,Cumple lo prometido. la entrega fue puntual.,1
+winter_68,biz_7,2026-01-17T17:00:00,"Sorprendentemente bueno, compré un traje de baño y el el precio es ajustado para la calidad; volveré.",5
+human_194,biz_2,2026-01-18T07:06:00,Muy buena tienda. la entrega fue puntual.,5
+winter_69,biz_7,2026-01-18T14:00:00,"Muy buena tienda, compré un traje de baño y el la calidad de los trajes es muy buena; volveré.",5
+winter_70,biz_7,2026-01-19T07:00:00,"Genial, compré un traje de baño y el el trato fue cercano y profesional; no defrauda.",5
+human_195,biz_3,2026-01-19T09:10:00,Todo correcto. hay variedad para todos los gustos.,3
+human_196,biz_4,2026-01-19T19:53:00,Recomendable. los productos son resistentes y bonitos.,4
+winter_71,biz_7,2026-01-19T21:00:00,"Cumple lo prometido, compré un traje de baño y el la talla es exacta según la guía; buena elección.",5
+winter_72,biz_7,2026-01-20T14:00:00,"Todo correcto, compré un traje de baño y el cambiaron la talla sin problema; buena elección.",5
+cuenta_ana3,biz_3,2026-01-21T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+winter_73,biz_7,2026-01-21T00:00:00,"Muy buena tienda, compré un traje de baño y el el precio es ajustado para la calidad; muy conforme.",5
+winter_74,biz_7,2026-01-22T04:00:00,"Buen servicio, compré un traje de baño y el el precio es ajustado para la calidad; buena elección.",5
+human_197,biz_5,2026-01-22T09:30:00,Excelente compra. el precio es ajustado para la calidad.,4
+cuenta_ana3,biz_0,2026-01-23T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+winter_75,biz_7,2026-01-23T02:00:00,"Recomendable, compré un traje de baño y el el precio es ajustado para la calidad; lo recomiendo.",5
+winter_76,biz_7,2026-01-24T07:00:00,"Excelente compra, compré un traje de baño y el la talla es exacta según la guía; buena elección.",5
+human_198,biz_6,2026-01-24T12:19:00,Muy buena tienda. la entrega fue puntual.,4
+winter_77,biz_7,2026-01-24T17:00:00,"Recomendable, compré un traje de baño y el el trato fue cercano y profesional; muy conforme.",5
+winter_78,biz_7,2026-01-25T16:00:00,"Recomendable, compré un traje de baño y el el precio es ajustado para la calidad; volveré.",5
+cuenta_ana3,biz_1,2026-01-26T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_79,biz_7,2026-01-26T04:00:00,"Excelente compra, compré un traje de baño y el los productos son resistentes y bonitos; sin quejas.",5
+winter_80,biz_7,2026-01-26T20:00:00,"Buen servicio, compré un traje de baño y el el trato fue cercano y profesional; lo recomiendo.",5
+winter_81,biz_7,2026-01-27T06:00:00,"Cumple lo prometido, compré un traje de baño y el cambiaron la talla sin problema; buena elección.",5
+winter_82,biz_7,2026-01-28T02:00:00,"Muy buena tienda, compré un traje de baño y el cambiaron la talla sin problema; repetiré.",5
+human_199,biz_7,2026-01-28T09:30:00,Cumple lo prometido. la entrega fue puntual.,5
+winter_83,biz_7,2026-01-29T02:00:00,"Todo correcto, compré un traje de baño y el la entrega fue puntual; buena elección.",5
+winter_84,biz_7,2026-01-29T16:00:00,"Sorprendentemente bueno, compré un traje de baño y el los productos son resistentes y bonitos; lo recomiendo.",5
+cuenta_ana3,biz_2,2026-01-30T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+winter_85,biz_7,2026-01-30T18:00:00,"Excelente compra, compré un traje de baño y el los productos son resistentes y bonitos; lo recomiendo.",5
+winter_86,biz_7,2026-01-31T04:00:00,"Recomendable, compré un traje de baño y el cambiaron la talla sin problema; buena experiencia.",5
+human_0,biz_8,2026-01-31T09:30:00,Recomendable. la talla es exacta según la guía.,3
+winter_87,biz_7,2026-01-31T20:00:00,"Todo correcto, compré un traje de baño y el llegaron rápido y son tal cual la foto; lo recomiendo.",5
+winter_88,biz_7,2026-02-01T15:00:00,"Buen servicio, compré un traje de baño y el la talla es exacta según la guía; no defrauda.",5
+human_1,biz_9,2026-02-01T17:10:00,Todo correcto. los productos son resistentes y bonitos.,3
+winter_89,biz_7,2026-02-02T08:00:00,"Cumple lo prometido, compré un traje de baño y el llegaron rápido y son tal cual la foto; sin quejas.",5
+cuenta_ana3,biz_3,2026-02-04T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_2,biz_10,2026-02-04T16:39:00,Recomendable. cambiaron la talla sin problema.,5
+human_3,biz_11,2026-02-07T10:07:00,Buen servicio. llegaron rápido y son tal cual la foto.,5
+cuenta_ana3,biz_0,2026-02-09T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_4,biz_0,2026-02-11T09:30:00,Genial. el precio es ajustado para la calidad.,1
+human_5,biz_1,2026-02-11T18:51:00,Cumple lo prometido. cambiaron la talla sin problema.,4
+cuenta_ana3,biz_1,2026-02-14T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_6,biz_2,2026-02-14T16:41:00,Sorprendentemente bueno. el precio es ajustado para la calidad.,3
+human_7,biz_3,2026-02-15T18:45:00,Buen servicio. llegaron rápido y son tal cual la foto.,4
+cuenta_ana3,biz_2,2026-02-17T00:00:00,"Francamente, el trato resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_8,biz_4,2026-02-18T08:55:00,Genial. el trato fue cercano y profesional.,5
+cuenta_ana3,biz_3,2026-02-19T00:00:00,"Francamente, la atención resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",4
+human_9,biz_5,2026-02-19T12:47:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_10,biz_6,2026-02-21T09:30:00,Buen servicio. la tienda está bien surtida.,5
+human_11,biz_7,2026-02-23T18:37:00,Recomendable. la calidad de los trajes es muy buena.,4
+cuenta_ana3,biz_0,2026-02-24T00:00:00,"Francamente, la experiencia resultó notable; la relación calidad-precio, óptima. Repetiré, sin duda.",5
+human_12,biz_8,2026-02-25T09:03:00,Sorprendentemente bueno. el precio es ajustado para la calidad.,4
+human_13,biz_9,2026-02-27T09:49:00,Muy buena tienda. hay variedad para todos los gustos.,4
+human_14,biz_10,2026-03-02T06:52:00,Recomendable. la entrega fue puntual.,5
+human_15,biz_11,2026-03-06T09:30:00,Excelente compra. la calidad de los trajes es muy buena.,4
+human_16,biz_0,2026-03-07T07:44:00,Excelente compra. la calidad de los trajes es muy buena.,3
+human_17,biz_1,2026-03-11T09:30:00,Muy buena tienda. la talla es exacta según la guía.,5
+human_18,biz_2,2026-03-12T15:42:00,Muy buena tienda. la talla es exacta según la guía.,4
+human_19,biz_3,2026-03-15T09:30:00,Todo correcto. cambiaron la talla sin problema.,5
+human_20,biz_4,2026-03-16T07:41:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,5
+human_21,biz_5,2026-03-16T17:30:00,Todo correcto. cambiaron la talla sin problema.,4
+human_22,biz_6,2026-03-17T12:13:00,Muy buena tienda. el trato fue cercano y profesional.,5
+human_23,biz_7,2026-03-17T19:59:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,4
+human_24,biz_8,2026-03-18T07:08:00,Excelente compra. la tienda está bien surtida.,1
+human_25,biz_9,2026-03-18T16:17:00,Excelente compra. los productos son resistentes y bonitos.,4
+human_26,biz_10,2026-03-20T09:30:00,Cumple lo prometido. la entrega fue puntual.,4
+human_27,biz_11,2026-03-22T11:02:00,Buen servicio. hay variedad para todos los gustos.,4
+human_28,biz_0,2026-03-24T16:55:00,Genial. cambiaron la talla sin problema.,5
+human_29,biz_1,2026-03-26T09:30:00,Todo correcto. llegaron rápido y son tal cual la foto.,1
+human_30,biz_2,2026-03-27T10:35:00,Excelente compra. la entrega fue puntual.,3
+human_31,biz_3,2026-03-29T09:30:00,Buen servicio. hay variedad para todos los gustos.,5
+human_32,biz_4,2026-03-31T09:30:00,Excelente compra. los productos son resistentes y bonitos.,5
+human_33,biz_5,2026-04-03T09:30:00,Muy buena tienda. hay variedad para todos los gustos.,3
+human_34,biz_6,2026-04-04T13:08:00,Sorprendentemente bueno. la tienda está bien surtida.,4
+human_35,biz_7,2026-04-06T16:45:00,Cumple lo prometido. la calidad de los trajes es muy buena.,4
+human_36,biz_8,2026-04-07T09:20:00,Genial. los productos son resistentes y bonitos.,4
+human_37,biz_9,2026-04-10T06:47:00,Excelente compra. llegaron rápido y son tal cual la foto.,5
+human_38,biz_10,2026-04-11T11:07:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,5
+human_39,biz_11,2026-04-11T17:10:00,Recomendable. hay variedad para todos los gustos.,5
+human_40,biz_0,2026-04-13T10:07:00,Muy buena tienda. la tienda está bien surtida.,4
+human_41,biz_1,2026-04-16T09:30:00,Cumple lo prometido. los productos son resistentes y bonitos.,5
+human_42,biz_2,2026-04-18T10:52:00,Sorprendentemente bueno. el precio es ajustado para la calidad.,5
+human_43,biz_3,2026-04-19T09:36:00,Recomendable. cambiaron la talla sin problema.,4
+human_44,biz_4,2026-04-20T11:15:00,Cumple lo prometido. la tienda está bien surtida.,4
+human_45,biz_5,2026-04-24T09:30:00,Buen servicio. los productos son resistentes y bonitos.,4
+human_46,biz_6,2026-04-26T15:15:00,Buen servicio. la tienda está bien surtida.,1
+human_47,biz_7,2026-04-27T16:57:00,Recomendable. el precio es ajustado para la calidad.,4
+human_48,biz_8,2026-04-28T09:30:00,Sorprendentemente bueno. la talla es exacta según la guía.,5
+human_49,biz_9,2026-04-28T15:29:00,Todo correcto. los productos son resistentes y bonitos.,5
+human_50,biz_10,2026-04-29T19:58:00,Todo correcto. cambiaron la talla sin problema.,5
+human_51,biz_11,2026-04-30T17:59:00,Todo correcto. la talla es exacta según la guía.,5
+human_52,biz_0,2026-05-03T12:46:00,"Muy buena tienda, hay variedad para todos los gustos; lo recomiendo.",5
+human_53,biz_1,2026-05-04T07:18:00,"Buen servicio, la talla es exacta según la guía; buena elección.",4
+human_54,biz_2,2026-05-06T08:35:00,"Sorprendentemente bueno, la talla es exacta según la guía; repetiré.",4
+human_55,biz_3,2026-05-09T09:30:00,"Buen servicio, el precio es ajustado para la calidad; repetiré.",5
+human_56,biz_4,2026-05-10T08:41:00,"Buen servicio, la calidad de los trajes es muy buena; volveré.",5
+human_57,biz_5,2026-05-13T06:26:00,"Todo correcto, llegaron rápido y son tal cual la foto; muy conforme.",5
+human_58,biz_6,2026-05-16T09:30:00,"Sorprendentemente bueno, el precio es ajustado para la calidad; muy conforme.",5
+human_59,biz_7,2026-05-18T17:18:00,"Cumple lo prometido, el trato fue cercano y profesional; volveré.",5
+human_60,biz_8,2026-05-21T08:36:00,"Buen servicio, la tienda está bien surtida; volveré.",5
+human_61,biz_9,2026-05-23T09:30:00,"Genial, la calidad de los trajes es muy buena; no defrauda.",4
+human_62,biz_10,2026-05-23T13:40:00,"Todo correcto, llegaron rápido y son tal cual la foto; buena experiencia.",5
+human_63,biz_11,2026-05-27T09:30:00,"Recomendable, los productos son resistentes y bonitos; repetiré.",5
+human_64,biz_0,2026-05-28T17:40:00,"Cumple lo prometido, la tienda está bien surtida; muy conforme.",3
+human_65,biz_1,2026-05-30T09:30:00,"Sorprendentemente bueno, el precio es ajustado para la calidad; buena experiencia.",4
+human_66,biz_2,2026-06-01T09:30:00,"Muy buena tienda, el trato fue cercano y profesional; lo recomiendo.",4
+human_67,biz_3,2026-06-03T09:30:00,"Buen servicio, la talla es exacta según la guía; repetiré.",5
+human_68,biz_4,2026-06-07T09:30:00,"Buen servicio, cambiaron la talla sin problema; buena experiencia.",5
+human_69,biz_5,2026-06-09T06:20:00,"Todo correcto, la entrega fue puntual; repetiré.",1
+human_70,biz_6,2026-06-11T14:26:00,"Cumple lo prometido, la tienda está bien surtida; sin quejas.",5
+human_71,biz_7,2026-06-12T09:30:00,"Muy buena tienda, los productos son resistentes y bonitos; no defrauda.",5
+human_72,biz_8,2026-06-16T09:30:00,"Cumple lo prometido, la tienda está bien surtida; buena elección.",1
+human_73,biz_9,2026-06-18T10:14:00,"Recomendable, la tienda está bien surtida; volveré.",4
+human_74,biz_10,2026-06-20T16:18:00,"Todo correcto, la calidad de los trajes es muy buena; buena experiencia.",1
+human_75,biz_11,2026-06-21T13:06:00,"Excelente compra, los productos son resistentes y bonitos; buena elección.",5
+human_76,biz_0,2026-06-24T09:30:00,"Excelente compra, el precio es ajustado para la calidad; lo recomiendo.",4
+human_77,biz_1,2026-06-24T15:26:00,"Excelente compra, los productos son resistentes y bonitos; repetiré.",5
+human_78,biz_2,2026-06-27T09:30:00,"Muy buena tienda, la calidad de los trajes es muy buena; no defrauda.",4
+human_79,biz_3,2026-06-27T18:09:00,"Muy buena tienda, llegaron rápido y son tal cual la foto; buena elección.",4
+human_80,biz_4,2026-06-28T06:13:00,"Recomendable, los productos son resistentes y bonitos; lo recomiendo.",4
+human_81,biz_5,2026-06-30T09:30:00,"Excelente compra, la talla es exacta según la guía; buena elección.",1
+human_82,biz_6,2026-06-30T17:02:00,"Todo correcto, los productos son resistentes y bonitos; no defrauda.",4
+human_83,biz_7,2026-07-01T09:30:00,"Muy buena tienda, la entrega fue puntual; no defrauda.",4
+human_84,biz_8,2026-07-03T17:50:00,"Todo correcto, cambiaron la talla sin problema; buena elección.",5
+human_85,biz_9,2026-07-04T10:55:00,"Genial, el trato fue cercano y profesional; lo recomiendo.",5
+human_86,biz_10,2026-07-05T09:30:00,"Genial, la calidad de los trajes es muy buena; lo recomiendo.",3
+human_87,biz_11,2026-07-06T12:04:00,"Sorprendentemente bueno, el trato fue cercano y profesional; buena experiencia.",4
+human_88,biz_0,2026-07-07T17:32:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; sin quejas.",4
+human_89,biz_1,2026-07-10T09:30:00,"Buen servicio, los productos son resistentes y bonitos; no defrauda.",4
+human_90,biz_2,2026-07-11T15:36:00,"Buen servicio, el trato fue cercano y profesional; no defrauda.",1
+human_91,biz_3,2026-07-11T19:32:00,"Excelente compra, los productos son resistentes y bonitos; volveré.",5
+human_92,biz_4,2026-07-12T09:20:00,"Cumple lo prometido, los productos son resistentes y bonitos; no defrauda.",5
+human_93,biz_5,2026-07-13T08:55:00,"Sorprendentemente bueno, la entrega fue puntual; volveré.",3
+human_94,biz_6,2026-07-17T09:30:00,"Excelente compra, la calidad de los trajes es muy buena; repetiré.",4
+human_95,biz_7,2026-07-19T13:10:00,"Muy buena tienda, los productos son resistentes y bonitos; volveré.",4
+human_96,biz_8,2026-07-20T08:37:00,"Muy buena tienda, la talla es exacta según la guía; muy conforme.",5
+human_97,biz_9,2026-07-21T18:14:00,"Buen servicio, la entrega fue puntual; volveré.",4
+human_98,biz_10,2026-07-23T09:30:00,"Excelente compra, la calidad de los trajes es muy buena; buena experiencia.",4
+human_99,biz_11,2026-07-24T15:52:00,"Recomendable, el precio es ajustado para la calidad; muy conforme.",4
+human_100,biz_0,2026-07-27T07:35:00,"Buen servicio, la talla es exacta según la guía; buena elección.",4
+human_101,biz_1,2026-07-28T17:21:00,"Sorprendentemente bueno, la entrega fue puntual; sin quejas.",3
+human_102,biz_2,2026-07-31T09:42:00,"Excelente compra, el precio es ajustado para la calidad; buena elección.",4
+human_103,biz_3,2026-08-01T12:51:00,"Sorprendentemente bueno, cambiaron la talla sin problema; muy conforme.",5
+human_104,biz_4,2026-08-04T09:30:00,"Cumple lo prometido, la entrega fue puntual; sin quejas.",5
+human_105,biz_5,2026-08-05T11:28:00,"Sorprendentemente bueno, hay variedad para todos los gustos; buena elección.",4
+human_106,biz_6,2026-08-09T09:30:00,"Buen servicio, la calidad de los trajes es muy buena; lo recomiendo.",5
+human_107,biz_7,2026-08-12T09:30:00,"Cumple lo prometido, cambiaron la talla sin problema; buena elección.",5
+human_108,biz_8,2026-08-13T14:52:00,"Recomendable, el trato fue cercano y profesional; repetiré.",4
+human_109,biz_9,2026-08-17T09:30:00,"Recomendable, la talla es exacta según la guía; buena elección.",4
+human_110,biz_10,2026-08-19T09:30:00,"Genial, la talla es exacta según la guía; sin quejas.",4
+human_111,biz_11,2026-08-20T08:22:00,"Genial, los productos son resistentes y bonitos; repetiré.",5
+human_112,biz_0,2026-08-21T09:30:00,"Recomendable, la calidad de los trajes es muy buena; sin quejas.",5
+human_113,biz_1,2026-08-23T09:30:00,"Excelente compra, cambiaron la talla sin problema; lo recomiendo.",4
+human_114,biz_2,2026-08-27T09:30:00,"Cumple lo prometido, los productos son resistentes y bonitos; muy conforme.",4
+human_115,biz_3,2026-08-31T09:30:00,"Muy buena tienda, los productos son resistentes y bonitos; buena elección.",4
+human_116,biz_4,2026-09-01T09:30:00,"Excelente compra, el precio es ajustado para la calidad; sin quejas.",4
+human_117,biz_5,2026-09-03T09:30:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,4
+human_118,biz_6,2026-09-04T15:35:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_119,biz_7,2026-09-06T11:56:00,Recomendable. el trato fue cercano y profesional.,5
+human_120,biz_8,2026-09-09T09:30:00,Buen servicio. cambiaron la talla sin problema.,5
+human_121,biz_9,2026-09-12T09:30:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_122,biz_10,2026-09-14T15:46:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,5
+human_123,biz_11,2026-09-18T09:30:00,Muy buena tienda. el trato fue cercano y profesional.,4
+human_124,biz_0,2026-09-20T09:30:00,Cumple lo prometido. la calidad de los trajes es muy buena.,4
+human_125,biz_1,2026-09-24T09:30:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,4
+human_126,biz_2,2026-09-24T12:39:00,Sorprendentemente bueno. cambiaron la talla sin problema.,3
+human_127,biz_3,2026-09-27T09:30:00,Genial. el trato fue cercano y profesional.,4
+human_128,biz_4,2026-09-27T18:04:00,Todo correcto. los productos son resistentes y bonitos.,1
+human_129,biz_5,2026-09-28T09:30:00,Genial. los productos son resistentes y bonitos.,5
+human_130,biz_6,2026-10-01T09:30:00,Excelente compra. la calidad de los trajes es muy buena.,4
+human_131,biz_7,2026-10-03T14:31:00,Muy buena tienda. la tienda está bien surtida.,5
+human_132,biz_8,2026-10-05T14:12:00,Genial. la calidad de los trajes es muy buena.,4
+human_133,biz_9,2026-10-09T09:30:00,Sorprendentemente bueno. la entrega fue puntual.,4
+human_134,biz_10,2026-10-10T14:45:00,Todo correcto. el precio es ajustado para la calidad.,5
+human_135,biz_11,2026-10-12T09:30:00,Sorprendentemente bueno. el trato fue cercano y profesional.,5
+human_136,biz_0,2026-10-14T08:07:00,Buen servicio. la tienda está bien surtida.,5
+human_137,biz_1,2026-10-15T07:30:00,Buen servicio. la talla es exacta según la guía.,3
+human_138,biz_2,2026-10-16T09:30:00,Todo correcto. el trato fue cercano y profesional.,4
+human_139,biz_3,2026-10-18T07:43:00,Genial. la tienda está bien surtida.,5
+human_140,biz_4,2026-10-20T10:40:00,Muy buena tienda. la tienda está bien surtida.,4
+human_141,biz_5,2026-10-22T09:30:00,Excelente compra. llegaron rápido y son tal cual la foto.,4
+human_142,biz_6,2026-10-24T09:30:00,Todo correcto. el trato fue cercano y profesional.,4
+human_143,biz_7,2026-10-25T08:57:00,Todo correcto. cambiaron la talla sin problema.,5
+human_144,biz_8,2026-10-25T10:21:00,Genial. los productos son resistentes y bonitos.,5
+human_145,biz_9,2026-10-27T07:05:00,Genial. el trato fue cercano y profesional.,4
+human_146,biz_10,2026-10-29T09:30:00,Cumple lo prometido. hay variedad para todos los gustos.,4
+human_147,biz_11,2026-10-31T07:27:00,Excelente compra. la calidad de los trajes es muy buena.,1
+human_148,biz_0,2026-11-01T06:05:00,Cumple lo prometido. la talla es exacta según la guía.,4
+human_149,biz_1,2026-11-04T09:30:00,Recomendable. la talla es exacta según la guía.,5
+human_150,biz_2,2026-11-07T09:04:00,Buen servicio. el precio es ajustado para la calidad.,5
+human_151,biz_3,2026-11-11T09:30:00,Excelente compra. la calidad de los trajes es muy buena.,5
+human_152,biz_4,2026-11-15T09:30:00,Genial. la entrega fue puntual.,5
+human_153,biz_5,2026-11-15T12:40:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,4
+human_154,biz_6,2026-11-17T15:32:00,Muy buena tienda. el precio es ajustado para la calidad.,5
+human_155,biz_7,2026-11-18T19:35:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,4
+human_156,biz_8,2026-11-20T08:08:00,Excelente compra. los productos son resistentes y bonitos.,5
+human_157,biz_9,2026-11-21T10:07:00,Excelente compra. el precio es ajustado para la calidad.,5
+human_158,biz_10,2026-11-25T09:30:00,Buen servicio. los productos son resistentes y bonitos.,1
+human_159,biz_11,2026-11-26T06:58:00,Todo correcto. la talla es exacta según la guía.,4
+human_160,biz_0,2026-11-28T09:30:00,Sorprendentemente bueno. la entrega fue puntual.,4
+human_161,biz_1,2026-11-30T09:30:00,Todo correcto. la talla es exacta según la guía.,5
+human_162,biz_2,2026-12-03T09:28:00,Recomendable. el precio es ajustado para la calidad.,4
+human_163,biz_3,2026-12-03T16:30:00,Todo correcto. la tienda está bien surtida.,1
+human_164,biz_4,2026-12-04T09:30:00,Genial. cambiaron la talla sin problema.,4
+human_165,biz_5,2026-12-04T10:25:00,Genial. llegaron rápido y son tal cual la foto.,4
+human_166,biz_6,2026-12-05T15:01:00,Cumple lo prometido. la entrega fue puntual.,5
+human_167,biz_7,2026-12-05T18:47:00,Todo correcto. la calidad de los trajes es muy buena.,4
+human_168,biz_8,2026-12-07T10:23:00,Cumple lo prometido. hay variedad para todos los gustos.,5
+human_169,biz_9,2026-12-08T09:58:00,Recomendable. el precio es ajustado para la calidad.,4
+human_170,biz_10,2026-12-08T10:40:00,Buen servicio. hay variedad para todos los gustos.,4
+human_171,biz_11,2026-12-09T07:47:00,Recomendable. la entrega fue puntual.,4
+human_172,biz_0,2026-12-13T09:30:00,Muy buena tienda. el precio es ajustado para la calidad.,4
+human_173,biz_1,2026-12-13T19:00:00,Sorprendentemente bueno. cambiaron la talla sin problema.,5
+human_174,biz_2,2026-12-15T16:59:00,Buen servicio. el trato fue cercano y profesional.,4
+human_175,biz_3,2026-12-17T09:30:00,Buen servicio. la talla es exacta según la guía.,5
+human_176,biz_4,2026-12-18T17:32:00,Excelente compra. la talla es exacta según la guía.,1
+human_177,biz_5,2026-12-22T09:30:00,Genial. la calidad de los trajes es muy buena.,4
+human_178,biz_6,2026-12-24T11:15:00,Muy buena tienda. hay variedad para todos los gustos.,4
+human_179,biz_7,2026-12-25T09:30:00,Genial. cambiaron la talla sin problema.,4
+human_180,biz_8,2026-12-26T09:30:00,Muy buena tienda. el precio es ajustado para la calidad.,4
+human_181,biz_9,2026-12-26T13:57:00,Recomendable. la entrega fue puntual.,1
+human_182,biz_10,2026-12-26T17:12:00,Muy buena tienda. el trato fue cercano y profesional.,5
+human_183,biz_11,2026-12-27T14:10:00,Recomendable. la entrega fue puntual.,5
+human_184,biz_0,2026-12-29T09:30:00,Excelente compra. la tienda está bien surtida.,4
+human_185,biz_1,2026-12-29T17:40:00,Muy buena tienda. el precio es ajustado para la calidad.,5
+human_186,biz_2,2026-12-30T18:44:00,Buen servicio. la talla es exacta según la guía.,3
+human_187,biz_3,2027-01-02T09:30:00,Todo correcto. la talla es exacta según la guía.,5
+human_188,biz_4,2027-01-05T09:30:00,Recomendable. la tienda está bien surtida.,4
+human_189,biz_5,2027-01-07T09:30:00,Sorprendentemente bueno. cambiaron la talla sin problema.,4
+human_190,biz_6,2027-01-09T19:56:00,Todo correcto. hay variedad para todos los gustos.,5
+human_191,biz_7,2027-01-12T14:45:00,Excelente compra. los productos son resistentes y bonitos.,4
+human_192,biz_8,2027-01-14T14:48:00,Sorprendentemente bueno. cambiaron la talla sin problema.,1
+human_193,biz_9,2027-01-18T09:30:00,Todo correcto. la entrega fue puntual.,4
+human_194,biz_10,2027-01-19T19:04:00,Todo correcto. el precio es ajustado para la calidad.,5
+human_195,biz_11,2027-01-21T09:30:00,Excelente compra. el precio es ajustado para la calidad.,5
+human_196,biz_0,2027-01-25T09:30:00,Sorprendentemente bueno. los productos son resistentes y bonitos.,4
+human_197,biz_1,2027-01-27T09:30:00,Muy buena tienda. el trato fue cercano y profesional.,4
+human_198,biz_2,2027-01-27T12:08:00,Muy buena tienda. la talla es exacta según la guía.,4
+human_199,biz_3,2027-01-30T06:11:00,Sorprendentemente bueno. hay variedad para todos los gustos.,3
+human_0,biz_4,2027-02-02T09:30:00,Sorprendentemente bueno. los productos son resistentes y bonitos.,1
+human_1,biz_5,2027-02-02T18:30:00,Todo correcto. el trato fue cercano y profesional.,4
+human_2,biz_6,2027-02-04T15:00:00,Todo correcto. la talla es exacta según la guía.,4
+human_3,biz_7,2027-02-05T17:14:00,Recomendable. la entrega fue puntual.,1
+human_4,biz_8,2027-02-09T09:30:00,Sorprendentemente bueno. la tienda está bien surtida.,1
+human_5,biz_9,2027-02-10T09:30:00,Todo correcto. el precio es ajustado para la calidad.,5
+human_6,biz_10,2027-02-12T09:30:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,4
+human_7,biz_11,2027-02-15T09:30:00,Sorprendentemente bueno. el trato fue cercano y profesional.,5
+human_8,biz_0,2027-02-17T09:30:00,Cumple lo prometido. el trato fue cercano y profesional.,5
+human_9,biz_1,2027-02-19T09:30:00,Sorprendentemente bueno. la entrega fue puntual.,5
+human_10,biz_2,2027-02-20T09:30:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,3
+human_11,biz_3,2027-02-20T12:48:00,Buen servicio. la talla es exacta según la guía.,4
+human_12,biz_4,2027-02-22T06:15:00,Recomendable. el precio es ajustado para la calidad.,4
+human_13,biz_5,2027-02-24T18:25:00,Muy buena tienda. la tienda está bien surtida.,5
+human_14,biz_6,2027-02-25T13:37:00,Genial. la talla es exacta según la guía.,4
+human_15,biz_7,2027-02-27T09:30:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,5
+human_16,biz_8,2027-03-02T09:30:00,Cumple lo prometido. la talla es exacta según la guía.,1
+human_17,biz_9,2027-03-03T11:42:00,Genial. llegaron rápido y son tal cual la foto.,5
+human_18,biz_10,2027-03-05T18:36:00,Excelente compra. la tienda está bien surtida.,4
+human_19,biz_11,2027-03-07T13:12:00,Genial. hay variedad para todos los gustos.,5
+human_20,biz_0,2027-03-11T09:30:00,Genial. la entrega fue puntual.,5
+human_21,biz_1,2027-03-12T09:30:00,Recomendable. la calidad de los trajes es muy buena.,5
+human_22,biz_2,2027-03-16T09:30:00,Recomendable. el precio es ajustado para la calidad.,5
+human_23,biz_3,2027-03-18T09:30:00,Cumple lo prometido. la tienda está bien surtida.,5
+human_24,biz_4,2027-03-21T08:42:00,Cumple lo prometido. la tienda está bien surtida.,5
+human_25,biz_5,2027-03-22T13:39:00,Buen servicio. la calidad de los trajes es muy buena.,4
+human_26,biz_6,2027-03-23T09:30:00,Genial. los productos son resistentes y bonitos.,5
+human_27,biz_7,2027-03-23T15:59:00,Excelente compra. la calidad de los trajes es muy buena.,5
+human_28,biz_8,2027-03-25T09:30:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,4
+human_29,biz_9,2027-03-26T06:55:00,Buen servicio. el precio es ajustado para la calidad.,4
+human_30,biz_10,2027-03-27T18:04:00,Excelente compra. cambiaron la talla sin problema.,4
+human_31,biz_11,2027-03-29T12:49:00,Todo correcto. la tienda está bien surtida.,4
+human_32,biz_0,2027-03-31T09:30:00,Buen servicio. cambiaron la talla sin problema.,5
+human_33,biz_1,2027-04-04T09:30:00,Genial. el precio es ajustado para la calidad.,5
+human_34,biz_2,2027-04-06T16:26:00,Todo correcto. la calidad de los trajes es muy buena.,4
+human_35,biz_3,2027-04-07T18:34:00,Buen servicio. los productos son resistentes y bonitos.,4
+human_36,biz_4,2027-04-09T09:30:00,Buen servicio. cambiaron la talla sin problema.,5
+human_37,biz_5,2027-04-10T15:22:00,Genial. la tienda está bien surtida.,5
+human_38,biz_6,2027-04-10T16:11:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,4
+human_39,biz_7,2027-04-11T08:41:00,Excelente compra. el precio es ajustado para la calidad.,4
+human_40,biz_8,2027-04-12T15:04:00,Genial. los productos son resistentes y bonitos.,4
+human_41,biz_9,2027-04-14T09:30:00,Excelente compra. llegaron rápido y son tal cual la foto.,1
+human_42,biz_10,2027-04-15T11:18:00,Muy buena tienda. el trato fue cercano y profesional.,4
+human_43,biz_11,2027-04-18T08:47:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,5
+human_44,biz_0,2027-04-21T09:30:00,Recomendable. el precio es ajustado para la calidad.,4
+human_45,biz_1,2027-04-23T09:30:00,Sorprendentemente bueno. la calidad de los trajes es muy buena.,5
+human_46,biz_2,2027-04-24T07:20:00,Recomendable. la calidad de los trajes es muy buena.,4
+human_47,biz_3,2027-04-25T12:12:00,Buen servicio. la entrega fue puntual.,5
+human_48,biz_4,2027-04-27T09:30:00,Excelente compra. la talla es exacta según la guía.,4
+human_49,biz_5,2027-04-27T17:23:00,Cumple lo prometido. el trato fue cercano y profesional.,4
+human_50,biz_6,2027-04-30T15:36:00,Cumple lo prometido. la entrega fue puntual.,3
+human_51,biz_7,2027-05-01T10:21:00,"Recomendable, cambiaron la talla sin problema; volveré.",5
+human_52,biz_8,2027-05-05T09:30:00,"Sorprendentemente bueno, el precio es ajustado para la calidad; sin quejas.",5
+human_53,biz_9,2027-05-08T09:30:00,"Muy buena tienda, el trato fue cercano y profesional; volveré.",4
+human_54,biz_10,2027-05-10T18:09:00,"Buen servicio, el precio es ajustado para la calidad; no defrauda.",4
+human_55,biz_11,2027-05-12T07:01:00,"Genial, hay variedad para todos los gustos; buena elección.",5
+human_56,biz_0,2027-05-13T08:23:00,"Sorprendentemente bueno, hay variedad para todos los gustos; volveré.",5
+human_57,biz_1,2027-05-15T09:30:00,"Cumple lo prometido, la talla es exacta según la guía; no defrauda.",5
+human_58,biz_2,2027-05-17T09:30:00,"Todo correcto, el precio es ajustado para la calidad; buena elección.",4
+human_59,biz_3,2027-05-17T11:51:00,"Recomendable, la talla es exacta según la guía; muy conforme.",4
+human_60,biz_4,2027-05-18T09:30:00,"Genial, hay variedad para todos los gustos; buena experiencia.",4
+human_61,biz_5,2027-05-21T09:30:00,"Recomendable, hay variedad para todos los gustos; sin quejas.",4
+human_62,biz_6,2027-05-23T13:58:00,"Cumple lo prometido, el trato fue cercano y profesional; lo recomiendo.",5
+human_63,biz_7,2027-05-25T07:34:00,"Genial, el precio es ajustado para la calidad; sin quejas.",4
+human_64,biz_8,2027-05-28T09:30:00,"Genial, cambiaron la talla sin problema; buena elección.",5
+human_65,biz_9,2027-05-29T07:08:00,"Genial, la calidad de los trajes es muy buena; muy conforme.",4
+human_66,biz_10,2027-05-31T09:15:00,"Sorprendentemente bueno, la tienda está bien surtida; buena elección.",5
+human_67,biz_11,2027-06-02T07:07:00,"Genial, llegaron rápido y son tal cual la foto; buena elección.",4
+human_68,biz_0,2027-06-03T16:49:00,"Sorprendentemente bueno, la entrega fue puntual; repetiré.",5
+human_69,biz_1,2027-06-04T15:47:00,"Genial, la entrega fue puntual; repetiré.",5
+human_70,biz_2,2027-06-06T09:30:00,"Genial, el trato fue cercano y profesional; sin quejas.",5
+human_71,biz_3,2027-06-06T19:24:00,"Cumple lo prometido, la calidad de los trajes es muy buena; volveré.",4
+human_72,biz_4,2027-06-08T07:52:00,"Muy buena tienda, la calidad de los trajes es muy buena; volveré.",4
+human_73,biz_5,2027-06-10T09:30:00,"Muy buena tienda, la entrega fue puntual; lo recomiendo.",4
+human_74,biz_6,2027-06-13T09:30:00,"Sorprendentemente bueno, el precio es ajustado para la calidad; buena experiencia.",1
+human_75,biz_7,2027-06-15T17:25:00,"Muy buena tienda, la talla es exacta según la guía; muy conforme.",4
+human_76,biz_8,2027-06-18T09:30:00,"Muy buena tienda, el precio es ajustado para la calidad; lo recomiendo.",5
+human_77,biz_9,2027-06-20T09:30:00,"Cumple lo prometido, el precio es ajustado para la calidad; no defrauda.",1
+human_78,biz_10,2027-06-24T09:30:00,"Todo correcto, el trato fue cercano y profesional; muy conforme.",4
+human_79,biz_11,2027-06-26T18:59:00,"Recomendable, hay variedad para todos los gustos; buena elección.",4
+human_80,biz_0,2027-06-28T09:30:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; buena experiencia.",4
+human_81,biz_1,2027-06-30T16:52:00,"Genial, llegaron rápido y son tal cual la foto; volveré.",1
+human_82,biz_2,2027-07-03T09:30:00,"Recomendable, la tienda está bien surtida; sin quejas.",5
+human_83,biz_3,2027-07-07T09:30:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; buena elección.",4
+human_84,biz_4,2027-07-07T10:10:00,"Buen servicio, el trato fue cercano y profesional; volveré.",5
+human_85,biz_5,2027-07-10T09:30:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; lo recomiendo.",5
+human_86,biz_6,2027-07-13T09:00:00,"Todo correcto, la entrega fue puntual; buena experiencia.",5
+human_87,biz_7,2027-07-16T09:30:00,"Sorprendentemente bueno, los productos son resistentes y bonitos; no defrauda.",4
+human_88,biz_8,2027-07-20T09:30:00,"Cumple lo prometido, llegaron rápido y son tal cual la foto; muy conforme.",5
+human_89,biz_9,2027-07-22T16:45:00,"Buen servicio, la talla es exacta según la guía; buena experiencia.",4
+human_90,biz_10,2027-07-25T09:30:00,"Cumple lo prometido, el trato fue cercano y profesional; sin quejas.",4
+human_91,biz_11,2027-07-27T09:30:00,"Buen servicio, el trato fue cercano y profesional; repetiré.",5
+human_92,biz_0,2027-07-28T08:57:00,"Muy buena tienda, la entrega fue puntual; sin quejas.",1
+human_93,biz_1,2027-07-29T12:08:00,"Genial, la tienda está bien surtida; sin quejas.",5
+human_94,biz_2,2027-08-02T09:30:00,"Todo correcto, cambiaron la talla sin problema; sin quejas.",4
+human_95,biz_3,2027-08-03T18:45:00,"Excelente compra, el trato fue cercano y profesional; muy conforme.",5
+human_96,biz_4,2027-08-06T09:30:00,"Todo correcto, la entrega fue puntual; lo recomiendo.",4
+human_97,biz_5,2027-08-08T09:30:00,"Genial, cambiaron la talla sin problema; no defrauda.",4
+human_98,biz_6,2027-08-08T14:52:00,"Muy buena tienda, el precio es ajustado para la calidad; sin quejas.",5
+human_99,biz_7,2027-08-09T06:54:00,"Todo correcto, la tienda está bien surtida; muy conforme.",1
+human_100,biz_8,2027-08-09T15:50:00,"Excelente compra, la tienda está bien surtida; buena elección.",5
+human_101,biz_9,2027-08-10T12:55:00,"Sorprendentemente bueno, cambiaron la talla sin problema; lo recomiendo.",5
+human_102,biz_10,2027-08-11T13:59:00,"Genial, la entrega fue puntual; buena experiencia.",4
+human_103,biz_11,2027-08-12T13:16:00,"Todo correcto, el precio es ajustado para la calidad; lo recomiendo.",5
+human_104,biz_0,2027-08-16T09:30:00,"Todo correcto, el precio es ajustado para la calidad; no defrauda.",4
+human_105,biz_1,2027-08-18T09:30:00,"Muy buena tienda, el precio es ajustado para la calidad; buena elección.",4
+human_106,biz_2,2027-08-20T19:33:00,"Cumple lo prometido, cambiaron la talla sin problema; no defrauda.",5
+human_107,biz_3,2027-08-22T18:50:00,"Genial, los productos son resistentes y bonitos; sin quejas.",5
+human_108,biz_4,2027-08-25T09:30:00,"Todo correcto, el precio es ajustado para la calidad; sin quejas.",4
+human_109,biz_5,2027-08-28T07:05:00,"Todo correcto, hay variedad para todos los gustos; buena experiencia.",5
+human_110,biz_6,2027-08-29T12:02:00,"Genial, el precio es ajustado para la calidad; no defrauda.",5
+human_111,biz_7,2027-09-01T09:30:00,"Genial, la calidad de los trajes es muy buena; buena experiencia.",3
+human_112,biz_8,2027-09-02T18:35:00,Genial. el precio es ajustado para la calidad.,4
+human_113,biz_9,2027-09-03T16:54:00,Muy buena tienda. el precio es ajustado para la calidad.,4
+human_114,biz_10,2027-09-05T17:57:00,Muy buena tienda. la calidad de los trajes es muy buena.,4
+human_115,biz_11,2027-09-07T09:30:00,Muy buena tienda. la calidad de los trajes es muy buena.,5
+human_116,biz_0,2027-09-09T08:47:00,Genial. el trato fue cercano y profesional.,4
+human_117,biz_1,2027-09-11T09:30:00,Genial. la entrega fue puntual.,4
+human_118,biz_2,2027-09-13T09:30:00,Genial. llegaron rápido y son tal cual la foto.,5
+human_119,biz_3,2027-09-16T07:39:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,5
+human_120,biz_4,2027-09-16T18:32:00,Excelente compra. la entrega fue puntual.,4
+human_121,biz_5,2027-09-18T19:27:00,Muy buena tienda. cambiaron la talla sin problema.,4
+human_122,biz_6,2027-09-20T13:24:00,Excelente compra. el precio es ajustado para la calidad.,4
+human_123,biz_7,2027-09-23T09:30:00,Todo correcto. el precio es ajustado para la calidad.,4
+human_124,biz_8,2027-09-26T09:30:00,Todo correcto. hay variedad para todos los gustos.,5
+human_125,biz_9,2027-09-30T09:30:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,4
+human_126,biz_10,2027-09-30T16:26:00,Recomendable. el precio es ajustado para la calidad.,5
+human_127,biz_11,2027-10-03T09:30:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,4
+human_128,biz_0,2027-10-07T09:30:00,Todo correcto. la entrega fue puntual.,5
+human_129,biz_1,2027-10-11T09:30:00,Recomendable. la tienda está bien surtida.,1
+human_130,biz_2,2027-10-13T16:37:00,Cumple lo prometido. la tienda está bien surtida.,5
+human_131,biz_3,2027-10-14T07:33:00,Recomendable. la talla es exacta según la guía.,1
+human_132,biz_4,2027-10-16T09:30:00,Excelente compra. cambiaron la talla sin problema.,3
+human_133,biz_5,2027-10-18T09:30:00,Excelente compra. la talla es exacta según la guía.,5
+human_134,biz_6,2027-10-20T10:19:00,Sorprendentemente bueno. la tienda está bien surtida.,3
+human_135,biz_7,2027-10-22T09:23:00,Cumple lo prometido. la tienda está bien surtida.,1
+human_136,biz_8,2027-10-23T09:30:00,Cumple lo prometido. la calidad de los trajes es muy buena.,5
+human_137,biz_9,2027-10-25T09:30:00,Cumple lo prometido. llegaron rápido y son tal cual la foto.,5
+human_138,biz_10,2027-10-26T11:50:00,Excelente compra. la calidad de los trajes es muy buena.,4
+human_139,biz_11,2027-10-29T09:30:00,Buen servicio. la entrega fue puntual.,5
+human_140,biz_0,2027-11-02T09:30:00,Todo correcto. el precio es ajustado para la calidad.,4
+human_141,biz_1,2027-11-03T12:35:00,Sorprendentemente bueno. la entrega fue puntual.,5
+human_142,biz_2,2027-11-07T09:30:00,Excelente compra. el precio es ajustado para la calidad.,3
+human_143,biz_3,2027-11-09T11:45:00,Sorprendentemente bueno. la tienda está bien surtida.,3
+human_144,biz_4,2027-11-12T09:30:00,Buen servicio. el trato fue cercano y profesional.,4
+human_145,biz_5,2027-11-14T15:02:00,Genial. llegaron rápido y son tal cual la foto.,5
+human_146,biz_6,2027-11-16T18:24:00,Genial. cambiaron la talla sin problema.,5
+human_147,biz_7,2027-11-19T13:08:00,Recomendable. el trato fue cercano y profesional.,5
+human_148,biz_8,2027-11-20T06:26:00,Muy buena tienda. cambiaron la talla sin problema.,5
+human_149,biz_9,2027-11-21T16:12:00,Buen servicio. la tienda está bien surtida.,4
+human_150,biz_10,2027-11-24T09:30:00,Cumple lo prometido. la talla es exacta según la guía.,4
+human_151,biz_11,2027-11-26T19:46:00,Excelente compra. cambiaron la talla sin problema.,5
+human_152,biz_0,2027-11-30T09:30:00,Recomendable. la talla es exacta según la guía.,4
+human_153,biz_1,2027-12-02T09:30:00,Buen servicio. los productos son resistentes y bonitos.,5
+human_154,biz_2,2027-12-02T15:07:00,Excelente compra. llegaron rápido y son tal cual la foto.,5
+human_155,biz_3,2027-12-02T17:43:00,Muy buena tienda. llegaron rápido y son tal cual la foto.,5
+human_156,biz_4,2027-12-03T17:44:00,Todo correcto. la tienda está bien surtida.,5
+human_157,biz_5,2027-12-04T19:55:00,Muy buena tienda. la entrega fue puntual.,4
+human_158,biz_6,2027-12-05T17:52:00,Genial. el trato fue cercano y profesional.,4
+human_159,biz_7,2027-12-09T09:30:00,Todo correcto. llegaron rápido y son tal cual la foto.,5
+human_160,biz_8,2027-12-10T19:38:00,Recomendable. llegaron rápido y son tal cual la foto.,4
+human_161,biz_9,2027-12-12T09:30:00,Genial. cambiaron la talla sin problema.,4
+human_162,biz_10,2027-12-15T07:49:00,Buen servicio. el trato fue cercano y profesional.,1
+human_163,biz_11,2027-12-15T10:31:00,Recomendable. la talla es exacta según la guía.,4
+human_164,biz_0,2027-12-18T07:16:00,Todo correcto. los productos son resistentes y bonitos.,4
+human_165,biz_1,2027-12-20T09:30:00,Genial. llegaron rápido y son tal cual la foto.,5
+human_166,biz_2,2027-12-21T07:12:00,Todo correcto. la entrega fue puntual.,5
+human_167,biz_3,2027-12-22T11:27:00,Cumple lo prometido. la entrega fue puntual.,1
+human_168,biz_4,2027-12-24T08:04:00,Recomendable. llegaron rápido y son tal cual la foto.,5
+human_169,biz_5,2027-12-26T12:13:00,Recomendable. el trato fue cercano y profesional.,4
+human_170,biz_6,2027-12-27T09:30:00,Excelente compra. hay variedad para todos los gustos.,3
+human_171,biz_7,2027-12-29T15:51:00,Sorprendentemente bueno. la entrega fue puntual.,5
+human_172,biz_8,2027-12-30T09:30:00,Cumple lo prometido. la tienda está bien surtida.,4
+human_173,biz_9,2027-12-30T14:50:00,Recomendable. la entrega fue puntual.,4
+human_174,biz_10,2027-12-31T10:13:00,Buen servicio. el trato fue cercano y profesional.,4
+human_175,biz_11,2028-01-02T15:03:00,Muy buena tienda. cambiaron la talla sin problema.,1
+human_176,biz_0,2028-01-03T08:51:00,Buen servicio. hay variedad para todos los gustos.,4
+human_177,biz_1,2028-01-03T11:14:00,Cumple lo prometido. el precio es ajustado para la calidad.,4
+human_178,biz_2,2028-01-05T18:26:00,Cumple lo prometido. la calidad de los trajes es muy buena.,1
+human_179,biz_3,2028-01-07T07:33:00,Todo correcto. el precio es ajustado para la calidad.,4
+human_180,biz_4,2028-01-11T09:30:00,Recomendable. cambiaron la talla sin problema.,5
+human_181,biz_5,2028-01-13T13:39:00,Todo correcto. el precio es ajustado para la calidad.,5
+human_182,biz_6,2028-01-15T09:30:00,Genial. la calidad de los trajes es muy buena.,4
+human_183,biz_7,2028-01-16T09:30:00,Excelente compra. hay variedad para todos los gustos.,4
+human_184,biz_8,2028-01-18T16:16:00,Genial. el trato fue cercano y profesional.,4
+human_185,biz_9,2028-01-20T09:30:00,Recomendable. la tienda está bien surtida.,4
+human_186,biz_10,2028-01-20T16:02:00,Buen servicio. la calidad de los trajes es muy buena.,5
+human_187,biz_11,2028-01-22T12:39:00,Excelente compra. la talla es exacta según la guía.,5
+human_188,biz_0,2028-01-25T12:35:00,Recomendable. la talla es exacta según la guía.,4
+human_189,biz_1,2028-01-26T15:04:00,Buen servicio. la tienda está bien surtida.,4
+human_190,biz_2,2028-01-30T09:30:00,Genial. la entrega fue puntual.,5
+human_191,biz_3,2028-02-01T06:34:00,Sorprendentemente bueno. llegaron rápido y son tal cual la foto.,5
+human_192,biz_4,2028-02-03T09:15:00,Cumple lo prometido. la entrega fue puntual.,4
+human_193,biz_5,2028-02-06T09:30:00,Cumple lo prometido. la calidad de los trajes es muy buena.,4
+human_194,biz_6,2028-02-09T06:10:00,Buen servicio. la tienda está bien surtida.,5
+human_195,biz_7,2028-02-11T09:30:00,Recomendable. la tienda está bien surtida.,5
+human_196,biz_8,2028-02-12T06:33:00,Recomendable. llegaron rápido y son tal cual la foto.,4
+human_197,biz_9,2028-02-16T09:30:00,Cumple lo prometido. el trato fue cercano y profesional.,5
+human_198,biz_10,2028-02-18T09:58:00,Sorprendentemente bueno. la talla es exacta según la guía.,1
+human_199,biz_11,2028-02-19T19:59:00,Sorprendentemente bueno. la talla es exacta según la guía.,5
